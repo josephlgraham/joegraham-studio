@@ -505,14 +505,20 @@ body.hub-has-q .hub-start{display:none}
 svg .tapped{filter:drop-shadow(0 0 3px var(--orange)) drop-shadow(0 0 1px var(--orange))}
 @media print{.tapread{display:none}}
 
-/* "On this day" card among the home page cards (8 Dec 2026) */
-.hubcard.otd{display:flex;flex-direction:column;height:100%;background:var(--box);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,26,51,.08)}
-.otd-card{margin-top:8px;font-size:15px;line-height:1.5;flex:1}
-.otd-t{margin:0 0 6px}
-.otd-m{margin:0;font-size:13px;color:var(--muted)}
-.otd-b{align-self:flex-start;margin-top:10px;font:inherit;font-size:14px;padding:4px 12px;border:1px solid var(--rule);border-radius:4px;background:#fff;cursor:pointer}
-.otd-b:hover,.otd-b:focus-visible{background:#ecebe6}
-.otd-card.out{opacity:0;transform:rotateX(70deg);transition:opacity .2s ease-in,transform .2s ease-in}
-.otd-card.in{opacity:1;transform:none;transition:opacity .3s ease-out,transform .3s ease-out}
-@media (prefers-reduced-motion:reduce){.otd-card.out,.otd-card.in{transition:none;transform:none}}
+/* "On this day": a full-width card just above the search box; lists every event on the day (8 Dec 2026) */
+.otd{background:var(--box);border:1px solid var(--rule);border-left:4px solid var(--navy);border-radius:10px;padding:14px 18px;margin:0 0 20px;box-shadow:0 1px 3px rgba(0,26,51,.08)}
+.otd-k{font-family:var(--head);font-size:19px;font-weight:700;color:var(--navy);margin:0;display:inline}
+.otd-date{display:inline;margin:0 0 0 10px;font-size:15px;color:var(--muted)}
+.otd-list{list-style:none;margin:8px 0 0;padding:0}
+.otd-list li{padding:7px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.5;max-width:none;opacity:0;transform:translateY(6px);animation:otdIn .45s ease-out forwards}
+.otd-list li:first-child{border-top:0}
+.otd-list .otd-y{font-weight:700;margin-right:6px}
+.otd-list .otd-m{font-size:13px;color:var(--muted);margin-left:6px;white-space:nowrap}
+@keyframes otdIn{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.otd-list li{animation:none;opacity:1;transform:none}}
 a.srcref{font-size:13px;margin-left:4px;white-space:nowrap}
+
+/* era timeline: keep long words such as "Reconstruction" whole; the columns size to fit them (8 Dec 2026) */
+@media (min-width:701px){.hub-eras{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));margin:22px 0 24px}}
+.hub-eras .en,.hub-eras .ey{overflow-wrap:normal;word-break:keep-all;hyphens:manual}
+@media (max-width:1000px){.hub-eras .en{font-size:13px}}
