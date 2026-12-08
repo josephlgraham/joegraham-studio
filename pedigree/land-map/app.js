@@ -12,7 +12,11 @@ var TAGCLS = { 'Documented': 'doc', 'Approximate': 'approx', 'Unresolved': 'unre
 function tag(t, prefix) { if (!t) return ''; var base = String(t).split(' (')[0]; return '<span class="tag ' + (TAGCLS[base] || 'gen') + '">' + esc((prefix ? prefix + ': ' : '') + t) + '</span>'; }
 
 /* ---------- section geometry (today's grid) ---------- */
-var SEC = D.sections.corners;
+var SEC = D.sections.corners, OUTS = D.sections.outside || {};
+/* a section key is a number in T15S R3W, or a key such as R4W-13 for a neighbor section */
+function secName(s) { return OUTS[s] || ('Section ' + s + ' · T15S R3W'); }
+function secShort(s) { return OUTS[s] || ('Sec. ' + s); }
+function secLbl(s) { if (!OUTS[s]) return String(s); var m = OUTS[s].match(/^Sec\. (\d+), (.*)$/); return m[1] + '<small>' + m[2] + '</small>'; }
 function bil(s, u, v) { var c = SEC[s], NE = c[0], NW = c[1], SW = c[2], SE = c[3];
   var t = [NW[0] + (NE[0] - NW[0]) * u, NW[1] + (NE[1] - NW[1]) * u], b = [SW[0] + (SE[0] - SW[0]) * u, SW[1] + (SE[1] - SW[1]) * u];
   return [b[1] + (t[1] - b[1]) * v, b[0] + (t[0] - b[0]) * v]; } /* returns [lat, lng] */
@@ -31,7 +35,7 @@ function locate(lat, lng) {
       var ex = lng - p[1], ey = lat - p[0]; u += (d * ex - b * ey) / det; v += (-c * ex + a * ey) / det; }
     if (u >= 0 && u <= 1 && v >= 0 && v <= 1) { var bigU = u < .5 ? 'W' : 'E', bigV = v < .5 ? 'S' : 'N', q = bigV + bigU;
       var lu = (u % .5) * 2, lv = (v % .5) * 2, sq = (lv < .5 ? 'S' : 'N') + (lu < .5 ? 'W' : 'E');
-      return { sec: +k, code: sq + q, u: u, v: v }; } }
+      return { sec: isNaN(+k) ? k : +k, code: sq + q, u: u, v: v }; } }
   return null; }
 
 /* ---------- elevation from the 2024 lidar (about 19 m grid) ---------- */
@@ -65,11 +69,11 @@ function init() {
 
   /* grid */
   var gGrid = L.layerGroup(), gGridLbl = L.layerGroup();
-  Object.keys(SEC).forEach(function (k) { var s = +k, ap = D.sections.approximate[k];
+  Object.keys(SEC).forEach(function (k) { var s = isNaN(+k) ? k : +k, ap = D.sections.approximate[k];
     [.25, .5, .75].forEach(function (u) { L.polyline([bil(s, u, 0), bil(s, u, 1)], { pane: 'grid', color: '#4d5d70', weight: u === .5 ? 1 : .7, opacity: .55, dashArray: ap ? '4 4' : null, interactive: false }).addTo(gGrid);
       L.polyline([bil(s, 0, u), bil(s, 1, u)], { pane: 'grid', color: '#4d5d70', weight: u === .5 ? 1 : .7, opacity: .55, dashArray: ap ? '4 4' : null, interactive: false }).addTo(gGrid); });
     L.polygon([bil(s, 1, 1), bil(s, 0, 1), bil(s, 0, 0), bil(s, 1, 0)], { pane: 'grid', color: '#22303f', weight: 2, fill: false, dashArray: ap ? '8 6' : null, interactive: false }).addTo(gGrid);
-    L.marker(bil(s, .5, .5), { pane: 'labels', interactive: false, keyboard: false, icon: L.divIcon({ className: 'lbl-sec', html: s + (ap ? '<small>approximate</small>' : ''), iconSize: [110, 40], iconAnchor: [55, 20] }) }).addTo(gGridLbl); });
+    L.marker(bil(s, .5, .5), { pane: 'labels', interactive: false, keyboard: false, icon: L.divIcon({ className: 'lbl-sec', html: secLbl(s) + (ap ? '<small>approximate</small>' : ''), iconSize: [110, 40], iconAnchor: [55, 20] }) }).addTo(gGridLbl); });
 
   /* roads and creeks */
   var gRoads = L.layerGroup();
@@ -79,14 +83,14 @@ function init() {
   D.roads.features.forEach(function (f) { var n = f.properties.name; if (!n || done[n] || ['Mount Olive Road', 'Jett Mtn Road', 'Beasley Road', 'Barber Blvd', 'Church Street', 'Swann Road', 'McPherson Road', 'McConnell Lane'].indexOf(n) < 0) return; done[n] = 1;
     var c = f.geometry.coordinates, m = c[Math.floor(c.length / 2)];
     L.marker([m[1], m[0]], { pane: 'labels', interactive: false, keyboard: false, icon: L.divIcon({ className: 'lbl-road', html: esc(n), iconSize: null, iconAnchor: [0, -4] }) }).addTo(gRoadLbl); });
-  [['Crooked Creek', [33.7135, -86.8618]], ['Cane Creek', [33.6985, -86.8878]]].forEach(function (c) { L.marker(c[1], { pane: 'labels', interactive: false, keyboard: false, icon: L.divIcon({ className: 'lbl-creek', html: c[0], iconSize: null }) }).addTo(gRoadLbl); });
+  [['Crooked Creek', [33.7135, -86.8618]], ['Cane Creek', [33.6985, -86.8878]], ['Locust Fork', [33.7598, -86.8768]]].forEach(function (c) { L.marker(c[1], { pane: 'labels', interactive: false, keyboard: false, icon: L.divIcon({ className: 'lbl-creek', html: c[0], iconSize: null }) }).addTo(gRoadLbl); });
 
   /* parcels */
   var gParcels = L.layerGroup(), gYr = L.layerGroup(), byId = {}, sel = [];
   D.parcels.parcels.forEach(function (p) { var col = D.parcels.colors[p.g]; p.polys = []; p.lbls = [];
     p.al.forEach(function (code) { var poly = L.polygon(polyOf(p.sec, code), { pane: 'parcels', color: col, weight: 2, fillColor: col, fillOpacity: .45 });
       poly.on('click', function (e) { L.DomEvent.stopPropagation(e); lastFocus = null; showParcel(p.id); });
-      poly.on('add', function () { var el = poly.getElement(); if (!el) return; el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button'); el.setAttribute('aria-label', p.who + ', ' + legal(code) + ' Section ' + p.sec + ', ' + p.yr);
+      poly.on('add', function () { var el = poly.getElement(); if (!el) return; el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button'); el.setAttribute('aria-label', p.who + ', ' + legal(code) + ' ' + secShort(p.sec) + ', ' + p.yr);
         el.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); lastFocus = el; showParcel(p.id); } }); });
       poly.addTo(gParcels); p.polys.push(poly);
       var lb = L.marker(centerOf(p.sec, code), { pane: 'labels', interactive: false, keyboard: false, icon: L.divIcon({ className: 'lbl-yr', html: String(p.yr), iconSize: [40, 16], iconAnchor: [20, 8] }) }); lb.addTo(gYr); p.lbls.push(lb); });
@@ -96,11 +100,11 @@ function init() {
   function showParcel(id, fly) { var p = byId[id]; clearSel(); sel = [p]; p.polys.forEach(function (x) { x.setStyle({ weight: 5, color: '#17222e' }); x.bringToFront(); });
     if (fly) { var b = L.latLngBounds([]); p.polys.forEach(function (x) { b.extend(x.getBounds()); }); map.flyToBounds(b.pad(1.2), { maxZoom: 16, duration: .6 }); }
     if (yr < p.yr) setYear(p.yr);
-    openCard('<h2>' + esc(p.who) + '</h2><p class="legal">' + p.al.map(legal).join(', ') + ' · Section ' + p.sec + ' · T15S R3W</p>' +
+    openCard('<h2>' + esc(p.who) + '</h2><p class="legal">' + p.al.map(legal).join(', ') + ' · ' + secName(p.sec) + '</p>' +
       '<div class="tags">' + tag(p.record, 'Record') + tag(p.position + ' (drawn on today\'s grid)', 'Outline') + '</div><dl>' +
       (p.rec ? '<dt>Written</dt><dd>"' + esc(p.rec) + '" on the record</dd>' : '') + (p.entry ? '<dt>Entered</dt><dd>' + esc(p.entry) + '</dd>' : '') +
       '<dt>Patent</dt><dd>' + esc(p.pat) + '</dd><dt>Acres</dt><dd>' + esc(p.ac) + '</dd><dt>How</dt><dd>' + esc(p.how) + '</dd><dt>Record</dt><dd>' + esc(p.doc) + '</dd></dl><p>' + esc(p.note) + '</p>' +
-      '<p class="src">Source: patent index (159 patents) and tract book Vol. 427; where they disagree the patent is followed.</p>'); }
+      '<p class="src">Source: ' + esc(p.src || 'patent index (159 patents) and tract book Vol. 427; where they disagree the patent is followed.') + '</p>'); }
 
   /* places */
   var gPlaces = L.layerGroup();
@@ -129,6 +133,17 @@ function init() {
       (h.w ? '<p>Written on the census: "' + esc(h.w) + '"</p>' : '') + '<p>' + esc(h.tie) + '</p><h3>Land in the same name, entered by ' + hhYear + '</h3><ul>' +
       h.land.map(function (r) { return '<li>' + legal(r[1]) + ' Sec. ' + r[0] + (r[2] ? ' · ' + esc(r[2]) : '') + '</li>'; }).join('') + '</ul><p class="src">The dot sits in the middle of the forty. Census order does not give a location.</p>'); }
   function hhList() { var d = HHY[hhYear]; openCard('<h2>Households, ' + hhYear + '</h2><p class="legal">' + esc(d.src) + '</p><div class="tags">' + tag('Name match', 'Placement') + '</div><p>Dots: households whose head held land in the same name in this township by ' + hhYear + '. Dashed dots: land in a late husband\'s name. Tap a dot for the census line.</p><h3>Not placed (census order only)</h3><ul>' + d.other.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul>', false); }
+
+  /* 1870 county road: the places it names, numbered in order on each man's land. No line: the route is not known. */
+  var gRoad70 = L.layerGroup(), R70 = D.places.road1870;
+  function road70Card(st) { openCard('<h2>1870 county road</h2><p class="legal">' + esc(R70.legal) + '</p><div class="tags">' + tag(R70.label, 'Fact') + tag('Unresolved', 'Route') + '</div>' +
+      (st ? '<h3>' + esc(st.n + '. ' + st.name) + '</h3><div class="tags">' + tag(st.position, 'Number') + '</div><p>' + esc(st.note) + '</p>' : '') +
+      '<h3>Places named, in order</h3><ol>' + R70.order.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ol><ul>' + R70.facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul><p class="src">Source: ' + esc(R70.source) + '</p>'); }
+  if (R70) R70.stops.forEach(function (st) { var ll = bil(st.sec, st.uv[0], st.uv[1]);
+    var m = L.marker(ll, { pane: 'places', icon: L.divIcon({ className: '', html: '<div class="mk-stop">' + st.n + '</div>', iconSize: [26, 26], iconAnchor: [13, 13] }), title: st.n + '. ' + st.name + ' (1870 road)', alt: st.name, keyboard: true });
+    m.bindTooltip(esc(st.n + '. ' + st.name + ' (1870 road)'), { permanent: true, direction: st.dir || 'right', offset: [st.dir === 'left' ? -14 : 14, 0], className: 'lm-tip' });
+    m.on('click', function (e) { L.DomEvent.stopPropagation(e); road70Card(st); });
+    m.addTo(gRoad70); });
 
   /* 1906 USGS sheet */
   var old1906 = L.imageOverlay(D.old1906.file, D.old1906.bounds, { pane: 'old', opacity: .85, alt: 'USGS Birmingham Coal District sheet, about 1906, fitted to the map' });
@@ -177,7 +192,7 @@ function init() {
   var on = {};
   var LAYER = {
     parcels: [gParcels, gYr], grid: [gGrid, gGridLbl], places: [gPlaces], roads: [gRoads, gRoadLbl],
-    households: [gHH], survey: [gSV], usgs1906: [old1906], aerial1941: [aerial41], contours: [contours]
+    households: [gHH], survey: [gSV], road1870: [gRoad70], usgs1906: [old1906], aerial1941: [aerial41], contours: [contours]
   };
   function setLayer(id, val) { on[id] = val;
     if (id === 'terrain') { T.shade.remove(); T.relief.remove(); if (val) T[val].addTo(map); }
@@ -208,7 +223,7 @@ function init() {
 
   /* year slider */
   var yr = 1891;
-  function setYear(y) { yr = y; $('#yr').value = y; $('#yrOut').textContent = y < 1826 ? 'none yet' : String(y);
+  function setYear(y) { yr = y; $('#yr').value = y; $('#yrOut').textContent = y < 1825 ? 'none yet' : String(y);
     D.parcels.parcels.forEach(function (p) { var fut = p.yr > y; p.polys.forEach(function (x) { x.setStyle({ fillOpacity: fut ? 0 : fillFor(), opacity: fut ? .35 : 1, dashArray: fut ? '4 5' : null });
       var el = x.getElement(); if (el) { el.style.pointerEvents = fut ? 'none' : ''; if (fut) el.setAttribute('tabindex', '-1'); else el.setAttribute('tabindex', '0'); } });
       p.lbls.forEach(function (m) { m.setOpacity(fut ? 0 : 1); }); }); }
@@ -224,7 +239,7 @@ function init() {
     var ps = D.parcels.parcels.filter(function (p) { return p.yr >= e.from && p.yr <= e.to; });
     var cens = YEARS.filter(function (y) { return +y >= e.from && +y <= e.to; });
     var onMap = [];
-    if (ps.length) onMap.push(ps.length + ' Graham-name entries (' + ps.map(function (p) { return p.yr; }).sort().filter(function (v, i, a) { return a.indexOf(v) === i; }).join(', ') + ')');
+    if (ps.length) onMap.push(ps.length + ' family entries (' + ps.map(function (p) { return p.yr; }).sort().filter(function (v, i, a) { return a.indexOf(v) === i; }).join(', ') + ')');
     if (cens.length) onMap.push('Census households: ' + cens.join(', '));
     if (SV && e.from <= 1821 && e.to >= 1821) onMap.push('The 1821 survey');
     if (e.from <= 1906 && e.to >= 1904) onMap.push('The USGS sheet (about 1904 to 1906)');
@@ -255,8 +270,8 @@ function init() {
   /* the spot you clicked */
   map.on('click', function (e) { var loc = locate(e.latlng.lat, e.latlng.lng), z = elevFt(e.latlng), h = '';
     if (loc) { var hits = D.parcels.parcels.filter(function (p) { if (p.sec !== loc.sec) return false; return p.al.some(function (code) { var r = rng(code); return loc.u >= r[0] && loc.u <= r[1] && loc.v >= r[2] && loc.v <= r[3]; }); });
-      h = '<p class="legal">' + legal(loc.code) + ' · Section ' + loc.sec + ' · T15S R3W (today\'s grid)</p><div class="tags">' + tag('Computed') + '</div>' + (z != null ? '<p>Ground elevation about <strong>' + Math.round(z / 5) * 5 + ' ft</strong> (2024 lidar).</p>' : '') +
-        (hits.length ? '<h3>Graham-name entries on this forty</h3><ul>' + hits.map(function (p) { return '<li><a href="#" data-parcel="' + p.id + '">' + esc(p.who) + '</a>, ' + p.yr + '</li>'; }).join('') + '</ul>' : '<p>No Graham-name entry on this forty.</p>') +
+      h = '<p class="legal">' + legal(loc.code) + ' · ' + secName(loc.sec) + ' (today\'s grid)</p><div class="tags">' + tag('Computed') + '</div>' + (z != null ? '<p>Ground elevation about <strong>' + Math.round(z / 5) * 5 + ' ft</strong> (2024 lidar).</p>' : '') +
+        (hits.length ? '<h3>Family entries on this forty</h3><ul>' + hits.map(function (p) { return '<li><a href="#" data-parcel="' + p.id + '">' + esc(p.who) + '</a>, ' + p.yr + '</li>'; }).join('') + '</ul>' : '<p>No Graham-name entry on this forty.</p>') +
         (D.sections.approximate[loc.sec] ? '<p class="src">Section ' + loc.sec + ' is drawn approximately.</p>' : ''); }
     else h = '<p class="legal">Outside the sections drawn on this map.</p>' + (z != null ? '<p>Ground elevation about <strong>' + Math.round(z / 5) * 5 + ' ft</strong> (2024 lidar).</p>' : '');
     lastFocus = null; clearSel(); openCard('<h2>This spot</h2>' + h, false); });
@@ -276,8 +291,9 @@ function init() {
   function legend() { var c = D.parcels.colors, out = [];
     if (on.parcels) Object.keys(D.parcels.groups).forEach(function (k) { out.push('<li><span class="sw f" style="color:' + c[k] + '"></span>' + esc(D.parcels.groups[k].name) + '</li>'); });
     if (on.parcels) out.push('<li><span class="sw" style="color:#7a8592;border-style:dashed"></span>Entered after the slider year</li>');
-    if (on.grid) { out.push('<li><span class="ln" style="color:#22303f"></span>Section line (today\'s grid)</li>'); out.push('<li><span class="ln" style="color:#7a8592;border-top-width:1px"></span>Forty lines (even division)</li>'); out.push('<li><span class="ln d" style="color:#22303f"></span>Sections 17 and 18, approximate</li>'); }
+    if (on.grid) { out.push('<li><span class="ln" style="color:#22303f"></span>Section line (today\'s grid)</li>'); out.push('<li><span class="ln" style="color:#7a8592;border-top-width:1px"></span>Forty lines (even division)</li>'); if (Object.keys(D.sections.approximate).length) out.push('<li><span class="ln d" style="color:#22303f"></span>Sections 17 and 18, approximate</li>'); }
     if (on.places) { out.push('<li><span class="dt" style="color:#a3342f"></span>Graham Cemetery</li><li><span class="sw" style="color:#17222e;background:#17222e;width:13px;height:13px"></span>Grahams Chapel</li><li><span class="dt" style="color:#17222e;background:#fff;border:3px solid #17222e"></span>Grahams Mill (approximate)</li>'); }
+    if (on.road1870) out.push('<li><span class="dt" style="color:#7a3b10;background:#fff3e0;border:2px solid #7a3b10"></span>1870 road: places named, in order (no route drawn)</li>');
     if (on.roads) out.push('<li><span class="ln" style="color:#2b2f33"></span>Roads today</li><li><span class="ln" style="color:#1f5f8b;border-top-width:2px"></span>Creeks today</li>');
     if (on.households) out.push('<li><span class="dt" style="color:#6a3d7c"></span>Census household on land in the same name (' + hhYear + ')</li><li><span class="dt" style="color:#6a3d7c;background:#fff;border:2px dashed #6a3d7c"></span>Land in a late husband\'s name</li>');
     if (on.survey) out.push('<li><span class="dm" style="color:#0d5f69"></span>1821 post with witness trees (approximate)</li><li><span class="dt" style="color:#1f5f8b"></span>1821 creek crossing (approximate)</li><li><span class="ln" style="color:#8a5a2b;border-top-width:5px"></span>Land written hilly</li><li><span class="ln" style="color:#b8892e;border-top-width:5px"></span>rolling</li><li><span class="ln" style="color:#3f8f5a;border-top-width:5px"></span>level</li>');
@@ -289,7 +305,7 @@ function init() {
 
   /* search */
   var IDX = [];
-  D.parcels.parcels.forEach(function (p) { IDX.push({ t: p.who, k: legal(p.al[0]) + ' Sec. ' + p.sec + ', ' + p.yr + (p.rec ? ', written "' + p.rec + '"' : ''), s: (p.who + ' ' + (p.rec || '')).toLowerCase(), go: function () { showParcel(p.id, true); } }); });
+  D.parcels.parcels.forEach(function (p) { IDX.push({ t: p.who, k: legal(p.al[0]) + ' ' + secShort(p.sec) + ', ' + p.yr + (p.rec ? ', written "' + p.rec + '"' : ''), s: (p.who + ' ' + (p.rec || '')).toLowerCase(), go: function () { showParcel(p.id, true); } }); });
   YEARS.forEach(function (y) { HHY[y].placed.forEach(function (h, i) { IDX.push({ t: h.n, k: y + ' census, placed on land in the same name', s: (h.n + ' ' + (h.w || '')).toLowerCase(), go: function () { var cb = $('[data-layer=households]'); var r = $('input[name=hhy][value="' + y + '"]'); r.checked = true; if (!cb.checked) { cb.checked = true; $('#hhYears').hidden = false; } setLayer('households', y); var row = h.land[0], c = centerOf(row[0], row[1]); map.flyTo(c, 15, { duration: .6 }); showHH(i); } }); });
     HHY[y].other.forEach(function (o) { IDX.push({ t: o.split(':')[0].slice(0, 90), k: y + ' census, not placed', s: o.toLowerCase(), go: function () { var cb = $('[data-layer=households]'); $('input[name=hhy][value="' + y + '"]').checked = true; if (!cb.checked) { cb.checked = true; $('#hhYears').hidden = false; } setLayer('households', y); hhList(); } }); }); });
   D.places.placed.forEach(function (pl) { IDX.push({ t: pl.name, k: 'place', s: pl.name.toLowerCase(), go: function () { map.flyTo([pl.lonlat[1], pl.lonlat[0]], 16, { duration: .6 }); placeCard(pl); } }); });
@@ -298,7 +314,7 @@ function init() {
   function secCard(n) { var ps = D.parcels.parcels.filter(function (p) { return p.sec === n; });
     map.flyToBounds(L.latLngBounds([bil(n, 0, 0), bil(n, 1, 1)]).pad(.05), { duration: .6 });
     openCard('<h2>Section ' + n + '</h2><p class="legal">T15S R3W · today\'s grid' + (D.sections.approximate[n] ? ' · approximate' : '') + '</p>' + (D.sections.approximate[n] ? '<div class="tags">' + tag('Approximate') + '</div><p>' + esc(D.sections.approximate[n]) + '</p>' : '') +
-      (ps.length ? '<h3>Graham-name entries</h3><ul>' + ps.map(function (p) { return '<li><a href="#" data-parcel="' + p.id + '">' + esc(p.who) + '</a>, ' + p.al.map(legal).join(', ') + ', ' + p.yr + '</li>'; }).join('') + '</ul>' : '<p>No Graham-name entries in this section.</p>') +
+      (ps.length ? '<h3>Family entries</h3><ul>' + ps.map(function (p) { return '<li><a href="#" data-parcel="' + p.id + '">' + esc(p.who) + '</a>, ' + p.al.map(legal).join(', ') + ', ' + p.yr + '</li>'; }).join('') + '</ul>' : '<p>No Graham-name entries in this section.</p>') +
       (SV && SV.cards[n] ? '<p><button type="button" class="btn small" data-svcard="' + n + '">1821 survey card for Section ' + n + '</button></p>' : '')); }
   function unplacedCard(pl) { openCard('<h2>' + esc(pl.name) + '</h2><div class="tags">' + tag(pl.label, 'Fact') + tag(pl.position, 'Position') + '</div><ul>' + pl.facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' + (pl.image && S.familyBookImages ? '<p><a href="images/' + esc(pl.image) + '" target="_blank" rel="noopener"><img src="images/' + esc(pl.image) + '" alt="' + esc(pl.image_alt) + '" loading="lazy"></a></p>' : '') + '<p class="src">Source: ' + esc(pl.source) + '</p>'); }
   window.__unplaced = unplacedCard;
@@ -321,8 +337,8 @@ function init() {
 
   /* the table of forties */
   var tb = $('#rows');
-  D.parcels.parcels.slice().sort(function (a, b) { return a.yr - b.yr || a.sec - b.sec; }).forEach(function (p) { var tr = document.createElement('tr'); tr.tabIndex = 0;
-    tr.innerHTML = '<td>' + (p.entry ? esc(p.entry) : 'not known') + '</td><td><span class="chip" style="background:' + D.parcels.colors[p.g] + '"></span>' + esc(p.who) + '</td><td>' + p.al.map(legal).join(', ') + ' Sec. ' + p.sec + '</td><td>' + esc(p.ac) + '</td><td>' + esc(p.how) + '</td><td>' + esc(p.pat) + '</td>';
+  D.parcels.parcels.slice().sort(function (a, b) { return a.yr - b.yr || String(a.sec).localeCompare(String(b.sec), 'en', { numeric: true }); }).forEach(function (p) { var tr = document.createElement('tr'); tr.tabIndex = 0;
+    tr.innerHTML = '<td>' + (p.entry ? esc(p.entry) : 'not known') + '</td><td><span class="chip" style="background:' + D.parcels.colors[p.g] + '"></span>' + esc(p.who) + '</td><td>' + p.al.map(legal).join(', ') + ' ' + secShort(p.sec) + '</td><td>' + esc(p.ac) + '</td><td>' + esc(p.how) + '</td><td>' + esc(p.pat) + '</td>';
     function go() { lastFocus = tr; showParcel(p.id, true); $('#map').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
     tr.addEventListener('click', go); tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); tb.appendChild(tr); });
   $$('[data-unplaced]').forEach(function (b) { b.addEventListener('click', function () { var pl = D.places.unplaced.filter(function (x) { return x.id === b.getAttribute('data-unplaced'); })[0]; lastFocus = b; unplacedCard(pl); $('#map').scrollIntoView({ block: 'start' }); }); });

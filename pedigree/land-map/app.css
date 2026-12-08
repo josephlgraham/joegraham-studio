@@ -191,3 +191,6 @@ main.lm:focus{outline:none}
 .lm-shell .lm-wrap{max-width:none;padding:24px 0 48px}
 .lm-shell .lm-head{border-radius:10px}
 @media (max-width:900px){.lm-shell .lm-wrap{padding:10px}}
+
+/* 1870 road numbers (8 Dec 2026) */
+.mk-stop{width:26px;height:26px;box-sizing:border-box;border-radius:50%;background:#fff3e0;border:2px solid #7a3b10;color:#7a3b10;font:bold 14px/22px Georgia,serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.4)}
