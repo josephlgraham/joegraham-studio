@@ -21,12 +21,13 @@
     } else {
       when.textContent = words(today) + (list.length > 1 ? ", " + list.length + " things in the family history" : "");
     }
-    list.sort(function (a, c) { return a.y - c.y; });
+    list.sort(function (a, c) { return (a.y || 9999) - (c.y || 9999); });
     ul.innerHTML = list.map(function (f, i) {
-      return '<li style="animation-delay:' + (i * 0.12).toFixed(2) + 's"><span class="otd-y">' + f.y + '</span>' +
-        '<a href="' + esc(f.u) + '">' + esc(f.p) + "</a>: " + esc(f.t) +
-        '<span class="otd-m"><span class="lab ' + esc(f.l.split(" ")[0]) + '">' + esc(f.l) + "</span>" +
-        (f.h ? ' <a href="' + esc(f.h) + '">Source</a>' : "") + "</span></li>";
+      var who = f.u ? '<a href="' + esc(f.u) + '">' + esc(f.p) + "</a>" : esc(f.p);
+      return '<li style="animation-delay:' + (i * 0.12).toFixed(2) + 's">' + (f.y ? '<span class="otd-y">' + f.y + '</span>' : "") +
+        who + ": " + esc(f.t) +
+        (f.l || f.h ? '<span class="otd-m">' + (f.l ? '<span class="lab ' + esc(f.l.split(" ")[0]) + '">' + esc(f.l) + "</span>" : "") +
+        (f.h ? ' <a href="' + esc(f.h) + '">Source</a>' : "") + "</span>" : "") + "</li>";
     }).join("");
     box.hidden = false;
   }).catch(function () {});
