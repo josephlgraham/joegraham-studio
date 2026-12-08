@@ -505,16 +505,14 @@ body.hub-has-q .hub-start{display:none}
 svg .tapped{filter:drop-shadow(0 0 3px var(--orange)) drop-shadow(0 0 1px var(--orange))}
 @media print{.tapread{display:none}}
 
-/* random family fact (8 Dec 2026): a small box at the right side, beside the page on wide screens, at the end of the page on narrow ones */
-.pg-fact{margin:32px 0 0;max-width:300px;border:1px solid var(--rule);border-radius:6px;padding:12px 14px;background:#fff;font-size:15px;line-height:1.45}
-.pg-fact-k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
-.pg-fact-card{min-height:5.5em}
-.pg-fact-t{margin:0 0 6px}
-.pg-fact-m{margin:0 0 10px;font-size:13px}
-.pg-fact-b{font:inherit;font-size:14px;padding:4px 12px;border:1px solid var(--rule);border-radius:4px;background:#f6f6f4;cursor:pointer}
-.pg-fact-b:hover,.pg-fact-b:focus-visible{background:#ecebe6}
-.pg-fact-card.out{opacity:0;transform:rotateX(70deg);transition:opacity .2s ease-in,transform .2s ease-in}
-.pg-fact-card.in{opacity:1;transform:none;transition:opacity .3s ease-out,transform .3s ease-out}
-@media (min-width:1420px){.pg-fact{position:fixed;right:18px;top:150px;width:230px;margin:0;z-index:20}}
-@media (prefers-reduced-motion:reduce){.pg-fact-card.out,.pg-fact-card.in{transition:none;transform:none}}
+/* "On this day" card among the home page cards (8 Dec 2026) */
+.hubcard.otd{display:flex;flex-direction:column;height:100%;background:var(--box);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,26,51,.08)}
+.otd-card{margin-top:8px;font-size:15px;line-height:1.5;flex:1}
+.otd-t{margin:0 0 6px}
+.otd-m{margin:0;font-size:13px;color:var(--muted)}
+.otd-b{align-self:flex-start;margin-top:10px;font:inherit;font-size:14px;padding:4px 12px;border:1px solid var(--rule);border-radius:4px;background:#fff;cursor:pointer}
+.otd-b:hover,.otd-b:focus-visible{background:#ecebe6}
+.otd-card.out{opacity:0;transform:rotateX(70deg);transition:opacity .2s ease-in,transform .2s ease-in}
+.otd-card.in{opacity:1;transform:none;transition:opacity .3s ease-out,transform .3s ease-out}
+@media (prefers-reduced-motion:reduce){.otd-card.out,.otd-card.in{transition:none;transform:none}}
 a.srcref{font-size:13px;margin-left:4px;white-space:nowrap}
