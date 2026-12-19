@@ -55,6 +55,11 @@ img{max-width:100%;height:auto}
   box-shadow:inset 0 14px 22px -14px rgba(0,0,0,.65),inset 0 -14px 22px -14px rgba(0,0,0,.65)}
 .pg-hero-arms{position:relative;height:94%;width:auto;filter:drop-shadow(0 0 1.5px rgba(255,253,248,.95)) drop-shadow(0 0 1.5px rgba(255,253,248,.95)) drop-shadow(0 0 10px rgba(255,253,248,.55)) drop-shadow(0 16px 24px rgba(0,0,0,.35))}
 .pg-site-hero{position:absolute;top:14px;right:20px;z-index:2}
+/* the motto beside the arms, on the tartan (Joe, 19 Dec 2026) */
+.pg-hero-motto{position:relative;margin:0 0 0 clamp(14px,3vw,40px);display:flex;flex-direction:column;line-height:1.05;color:#fffdf8;
+  text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 14px rgba(0,0,0,.6)}
+.pg-hero-motto span{font-family:var(--head);font-style:italic;font-size:clamp(30px,4.6vw,62px);letter-spacing:.01em}
+.pg-hero-motto small{margin-top:8px;font-family:var(--body);font-size:clamp(12px,1.25vw,16px);letter-spacing:.22em;text-transform:uppercase;color:#f1dd9f}
 
 /* ---------- section bar (only when the full section is not built) ---------- */
 .pg-bar{background:var(--box);border-bottom:1px solid var(--rule)}
@@ -390,6 +395,7 @@ nav.eranav{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-betwe
   .pg-hero{height:clamp(210px,58vw,300px)}
   .pg-hero-band{background-size:180px}
   .pg-site-hero{top:10px;right:12px}
+  .pg-hero-motto{margin-left:10px}.pg-hero-motto small{letter-spacing:.14em}
 }
 @media print{.pg-side{display:none!important}.pg-shell{display:block}}
 
