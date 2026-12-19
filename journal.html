@@ -29,7 +29,7 @@ a:focus-visible{outline:2px solid var(--accent-orange);outline-offset:2px}.conta
 .module-header{background:var(--bg-module-header);color:#fff;font-size:11px;font-weight:bold;padding:4px 8px;display:flex;justify-content:space-between;gap:8px}
 .module-body{padding:12px}
 h1{font-family:var(--trebuchet);font-size:28px;margin:0 0 6px}
-p{margin:0 0 .9em;max-width:38rem}
+p{margin:0 0 .9em;max-width:38rem}.trips-intro p{max-width:none}
 p:last-child{margin:0}
 .trips{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--tile,300px),1fr));gap:10px;padding:10px}
 .sizer{display:flex;align-items:center;gap:4px;font-weight:normal}
@@ -88,7 +88,7 @@ footer{text-align:center;font-size:10px;color:var(--text-light);padding:14px 0;b
 <div class="container">
   <section class="module">
     <div class="module-header">Joe's Journal</div>
-    <div class="module-body">
+    <div class="module-body trips-intro">
       <h1>Trips</h1>
       <p>Hey everybody, and welcome back. Today you&rsquo;re coming with me as I travel around the country and find interesting things. Usually I&rsquo;m there for work, or for fun, or whatever. This trip is not sponsored. None of them are.</p>
       <p>Don&rsquo;t forget to like and subscribe. Just pick a trip: each one has a map of the stops, and under the photos is the history of the place.</p>
