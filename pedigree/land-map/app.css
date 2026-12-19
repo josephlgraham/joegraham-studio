@@ -1,9 +1,10 @@
-/* Graham land map. Light theme only. Palette and fonts follow joegraham.studio (assets/site.css, pedigree.css). */
+/* Graham land map. Light theme only. Palette and fonts follow the /pedigree/ section (pedigree.css), redesigned 18 Dec 2026. */
 :root{
-  --navy:#003471; --orange:#ff6600; --page:#B7C6D6; --box:#F6F8FA; --soft:#E9EEF3;
-  --ink:#17222e; --muted:#3f4c5a; --rule:#c3cfdb; --link:#003471; --water:#1f5f8b;
+  --navy:#25331f; --orange:#9b2c35; --page:#f6f3ec; --box:#fffdf8; --soft:#f1ece2;
+  --ink:#1e231c; --muted:#565c52; --rule:#e2dccf; --link:#2c4a25; --water:#1f5f8b;
   --mark:#a3342f; --hh:#6a3d7c; --sv:#0d5f69; --warn:#8a3200;
-  --body:Verdana,Geneva,Tahoma,sans-serif; --head:"Trebuchet MS",Trebuchet,"Segoe UI",sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --head:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   color-scheme:light;
 }
 .lm *{box-sizing:border-box}
@@ -20,7 +21,7 @@
 .lm-top .lbl{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#dbe6f3;padding-bottom:3px}
 
 .lm-wrap{max-width:1500px;margin:0 auto;padding:16px}
-.lm-head{background:var(--box);border:1px solid var(--rule);border-radius:6px;padding:16px 20px;margin-bottom:12px}
+.lm-head{background:var(--box);border:1px solid var(--rule);border-radius:14px;padding:16px 20px;margin-bottom:12px}
 .lm-head h1{font-size:30px;margin:0 0 4px}
 .lm-head .sub{margin:0;color:var(--muted);font-size:15px}
 .lm-head .links{margin:8px 0 0;font-size:15px}

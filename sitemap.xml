@@ -190,4 +190,24 @@
     <priority>0.3</priority>
   </url>
 
+  <!-- Family archive -->
+  <url>
+    <loc>https://joegraham.studio/pedigree/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://joegraham.studio/pedigree/family-web.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://joegraham.studio/pedigree/lifelines.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
 </urlset>
