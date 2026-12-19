@@ -338,7 +338,7 @@
       <section class="module" aria-labelledby="top8-h">
         <div class="module-header">
           <span id="top8-h">Selected work</span>
-          <span><button type="button" class="shuffle" id="shuffle">Shuffle</button> &middot; <a href="/portfolio.html">Portfolio &raquo;</a></span>
+          <a href="/portfolio.html">Portfolio &raquo;</a>
         </div>
         <div class="module-body">
           <div class="top8-grid" id="top8Grid"></div>
@@ -497,7 +497,6 @@ function shuffleTop8() {
     grid.appendChild(item);
   });
 }
-document.getElementById('shuffle').addEventListener('click', shuffleTop8);
 shuffleTop8();
 
 // ---------- Lightbox ----------
