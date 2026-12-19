@@ -37,3 +37,48 @@ body{min-height:100vh;background-color:var(--bg-page,#C4D1DF);background-image:r
   .top-bar-nav{gap:2px 10px}
   .top-bar-nav a{font-size:9px;letter-spacing:.08em}
 }
+
+/* ===================================================================
+   THE QUIET LOOK (Dec 2026). Same navy and orange, in the voice of
+   the family archive: a paper page, serif headings, plain sans for
+   reading, and boxes that sit quietly instead of shouting. These rules
+   override the older card styles in each page's own <style>.
+   =================================================================== */
+:root{--bg-page:#f6f3ec;--bg-module:#fffdf8;--bg-soft:#f1ece2;
+  --q-ink:#1f2933;--q-muted:#5b636b;--q-rule:#e2dccf;--q-navy:#003471;
+  --q-serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --q-sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{background:var(--bg-page);background-image:none;font-family:var(--q-sans);font-size:15px;line-height:1.65;color:var(--q-ink)}
+a{color:var(--q-navy)}
+h1,h2,.hello h1,.profile-name{font-family:var(--q-serif);font-weight:600;color:var(--q-navy);letter-spacing:-.01em}
+h1{font-size:34px;line-height:1.15}
+h2{font-size:22px}
+
+/* the masthead: same navy bar, a quieter nav */
+.top-bar{box-shadow:none;border-bottom:3px solid #ff6600}
+.top-bar-nav a{font-size:11px;letter-spacing:.14em}
+
+/* cards: off-white, hairline rule, soft shadow, no coloured title bar */
+.module{background:var(--bg-module);border:1px solid var(--q-rule);border-radius:10px;
+  box-shadow:0 1px 2px rgba(31,41,51,.04),0 10px 28px -18px rgba(31,41,51,.25);margin-bottom:20px}
+.module-header{background:transparent;color:var(--q-navy);font-family:var(--q-serif);font-size:19px;font-weight:600;
+  letter-spacing:0;padding:16px 22px 0;border:0}
+.module-header small,.module-header a{color:var(--q-muted);font-family:var(--q-sans);font-size:13px;font-weight:400}
+.module-body{padding:14px 22px 20px}
+.container{padding-top:32px}
+
+/* forms and buttons */
+.form-label,.details th,.facts th,.chart-table th{color:var(--q-muted);font-weight:600}
+.form-input,.form-select,.form-textarea{font-family:var(--q-sans);font-size:15px;border:1px solid #d6cfc0;border-radius:6px;background:#fff;padding:10px 12px}
+.btn{border-radius:999px;font-family:var(--q-sans);font-size:14px;padding:9px 22px}
+.form-note,.side-note{font-size:13px}
+.details,.facts,.chart-table{font-size:14px}
+
+/* journal: the size buttons used to sit on a dark bar */
+.sizer span{color:var(--q-muted)}
+.sizer button{color:var(--q-navy);background:transparent;border-color:var(--q-rule);font-family:var(--q-sans)}
+.sizer button[aria-pressed="true"]{background:var(--q-navy);color:#fff;border-color:var(--q-navy)}
+.trips{background:transparent}
+
+/* footer */
+.footer,footer{font-family:var(--q-sans);font-size:13px;color:var(--q-muted);border-top:0}
