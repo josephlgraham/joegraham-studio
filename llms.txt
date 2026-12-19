@@ -7,11 +7,11 @@ Joe Graham (legal name Joseph Lee Graham; also known as Joseph Graham, Joseph L.
 ## Pages
 
 - [Home](https://joegraham.studio/): Photo-first homepage with a grid of portfolio highlights.
-- [About](https://joegraham.studio/about.html): Profile page with bio, a rotating Top 8 from the portfolio, and contact links.
+- [About](https://joegraham.studio/about.html): Profile page with bio, family background, the kinds of work Joe takes on, and a rotating selection from the portfolio.
 - [Portfolio](https://joegraham.studio/portfolio.html): Full photography portfolio — nature, landscape, portraits, commercial, documentary.
-- [Journal](https://joegraham.studio/journal.html): Trip journals with maps, photos, and the history behind each place: Yosemite, Kauaʻi, the Big Island, the North Coast of California, and Boston, with more trips on the way.
+- [Journal](https://joegraham.studio/journal.html): Trip journals with maps, photos, and the history behind each place: Yosemite, Kauaʻi, the Big Island, the North Coast of California, and Boston, with more trips on the way. The lighter side (a David Bowie era quiz and a star sign check) is at https://joegraham.studio/journal/off-the-clock/.
 - [Family archive](https://joegraham.studio/pedigree/): Joe's genealogy of the Grahams of Mount Olive, Alabama, and the families who married in (Country, Tombrello, Pridmore, Tucker and others), down to his grandparents' generation. Every fact names its source and how sure it is.
-- [Contact](https://joegraham.studio/contact.html): Contact form, service inquiries, astrology compatibility checker, and David Bowie era quiz.
+- [Contact](https://joegraham.studio/contact.html): Booking form (name, email, type of shoot, rough date, message), email, Instagram, and service area. Joe replies within two days.
 
 ## Contact
 

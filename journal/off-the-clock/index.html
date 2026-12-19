@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Off the Clock | Journal | Joe Graham</title>
+<meta name="description" content="The lighter side of Joe Graham's journal: a David Bowie era quiz, a star sign check, and a few quick facts.">
+<meta name="author" content="Joe Graham">
+<link rel="canonical" href="https://joegraham.studio/journal/off-the-clock/">
+<meta property="og:title" content="Off the Clock | Joe Graham">
+<meta property="og:description" content="Which David Bowie era are you? A quiz, a star chart, and a few quick facts from Joe's journal.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joegraham.studio/journal/off-the-clock/">
+<meta property="og:site_name" content="Joe Graham Photography">
+<style>
+  /* Same card system as the About page: roomier modules, 13px type */
+  :root {
+    --bg-module-header: #336699;
+    --bg-nav: #003471;
+    --text-body: #333333;
+    --text-link: #0033cc;
+    --text-light: #5f6b78;
+    --border-module: #b3c5d7;
+    --border-light: #dde3ea;
+    --accent-orange: #ff6600;
+    --verdana: Verdana, Geneva, Tahoma, sans-serif;
+    --trebuchet: "Trebuchet MS", Trebuchet, "Segoe UI", sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--verdana); font-size: 13px; line-height: 1.6; color: var(--text-body); }
+  a { color: var(--text-link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--accent-orange); outline-offset: 2px;
+  }
+
+  .container { max-width: 1000px; margin: 0 auto; padding: 20px 16px 8px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+
+  .module {
+    background: var(--bg-module);
+    border: 1px solid var(--border-module);
+    border-radius: 3px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.12);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .module-header {
+    background: var(--bg-module-header); color: #fff;
+    font-size: 12px; font-weight: bold; letter-spacing: .02em;
+    padding: 6px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .module-header small { color: #dbe7f3; font-size: 11px; font-weight: normal; }
+  .module-body { padding: 14px 16px; }
+  .lede { margin-bottom: 12px; }
+
+  /* ============ HELLO ============ */
+  .hello { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .hello h1 { font-family: var(--trebuchet); font-size: 24px; line-height: 1.2; color: var(--bg-nav); }
+  .hello p { color: var(--text-light); margin-top: 4px; max-width: 46ch; }
+  .btn {
+    display: inline-block; text-align: center; padding: 8px 18px;
+    font: bold 12px var(--verdana); border-radius: 2px; cursor: pointer;
+    border: 1px solid var(--bg-module-header); color: var(--bg-module-header); background: transparent;
+  }
+  .btn:hover { text-decoration: none; background: #eef3f8; }
+  .btn.primary { background: var(--accent-orange); border-color: var(--accent-orange); color: #fff; }
+  .btn.primary:hover { background: #e65c00; }
+
+  /* ============ PHOTO TILE (same hover as the homepage bento) ============ */
+  .tile { position: relative; display: block; overflow: hidden; aspect-ratio: 1 / 1; background: var(--border-module); }
+  .tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s cubic-bezier(.2,.7,.2,1), filter .5s ease; }
+  .glow {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    box-shadow: inset 0 0 70px 8px rgba(255, 190, 130, .5), inset 0 0 0 1px rgba(255, 255, 255, .35);
+    transition: opacity .35s ease 0s;
+  }
+  .frame { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); overflow: visible; pointer-events: none; }
+  .frame rect {
+    fill: none; stroke: #fff; stroke-width: 1.5; vector-effect: non-scaling-stroke;
+    stroke-dasharray: 100 100; stroke-dashoffset: 100;
+    filter: drop-shadow(0 0 3px rgba(0,0,0,.35));
+    transition: stroke-dashoffset .3s ease 0s;
+  }
+  .cap {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 16px;
+    color: #fff; font-family: var(--trebuchet); font-size: 14px; font-weight: bold;
+    background: linear-gradient(transparent, rgba(0, 26, 51, .7));
+  }
+  .cap small { display: block; font-family: var(--verdana); font-size: 10px; font-weight: normal; letter-spacing: .04em; color: #ffd2b0; margin-top: 2px; }
+  @media (hover: hover) and (pointer: fine) {
+    .tile:hover img { transform: scale(1.035); filter: brightness(1.04); }
+    .tile:hover .glow { opacity: 1; transition: opacity .9s ease 1s; }
+    .tile:hover .frame rect { stroke-dashoffset: 0; transition: stroke-dashoffset 1s cubic-bezier(.6,0,.3,1) 1s; }
+  }
+  .tile:hover { text-decoration: none; }
+  .tile:focus-visible { outline-offset: -3px; }
+  .tile:focus-visible .glow { opacity: 1; }
+  .tile:focus-visible .frame rect { stroke-dashoffset: 0; }
+
+  .social { display: flex; gap: 14px; justify-content: center; padding: 12px 16px; border-top: 1px solid var(--border-light); }
+  .social a { display: inline-flex; color: var(--bg-module-header); }
+  .social a:hover { color: var(--accent-orange); }
+  .social svg { width: 18px; height: 18px; fill: currentColor; }
+
+  /* ============ ASTROLOGY ============ */
+  .sign-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .sign-btn {
+    padding: 10px 4px 8px; border: 1px solid var(--border-light); border-radius: 3px;
+    background: #fff; cursor: pointer; text-align: center; font: 11px var(--verdana); color: var(--text-body);
+    transition: border-color .15s, background .15s, transform .15s;
+  }
+  .sign-btn:hover { border-color: var(--bg-module-header); background: #eef3f8; transform: translateY(-1px); }
+  .sign-btn.selected { border-color: var(--accent-orange); background: #fff3e8; font-weight: bold; }
+  .sign-emoji { font-size: 20px; line-height: 1.2; display: block; margin-bottom: 2px; color: var(--bg-module-header); }
+  .compat-result { display: none; margin-top: 14px; padding: 14px 16px; border-radius: 3px; border: 1px solid; border-left-width: 4px; animation: resultPop .35s ease-out; }
+  .compat-result.show { display: block; }
+  .compat-meter { height: 10px; background: var(--border-light); border-radius: 5px; overflow: hidden; margin: 8px 0 10px; }
+  .compat-meter-fill { height: 100%; border-radius: 5px; transition: width .8s ease-out; background: linear-gradient(90deg, #ff6600, #ffcc00, #2d9a4f); }
+  .compat-rating { font-family: var(--trebuchet); font-size: 17px; font-weight: bold; color: var(--bg-nav); }
+  .compat-text { font-size: 12px; }
+  .compat-verdict { font-size: 12px; font-weight: bold; margin-top: 10px; padding: 4px 10px; border-radius: 2px; display: inline-block; }
+
+  @keyframes resultPop { 0% { transform: translateY(6px); opacity: 0 } 100% { transform: none; opacity: 1 } }
+
+  /* ============ CONTACT FORM ============ */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  .form-row.full { grid-column: 1 / -1; }
+  .form-label { font-size: 12px; font-weight: bold; color: var(--bg-module-header); margin-bottom: 4px; display: block; }
+  .form-label small { font-weight: normal; color: var(--text-light); }
+  .form-input, .form-textarea, .form-select {
+    width: 100%; font: 13px var(--verdana); color: var(--text-body);
+    padding: 8px 10px; border: 1px solid var(--border-module); border-radius: 2px; background: #fff;
+  }
+  .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--bg-module-header); }
+  .form-textarea { resize: vertical; min-height: 120px; line-height: 1.5; }
+  .form-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+  .form-note { font-size: 11px; color: var(--text-light); }
+
+  /* ============ BOWIE QUIZ ============ */
+  .quiz-stepper { position: relative; min-height: 230px; }
+  .quiz-card { display: none; animation: cardIn .3s ease-out; }
+  .quiz-card.active { display: block; }
+  @keyframes cardIn { 0% { opacity: 0; transform: translateX(20px) } 100% { opacity: 1; transform: none } }
+
+  .quiz-progress { display: flex; gap: 4px; margin-bottom: 14px; }
+  .quiz-pip { flex: 1; height: 4px; border-radius: 2px; background: var(--border-light); transition: background .3s; }
+  .quiz-pip.done { background: var(--bg-module-header); }
+  .quiz-pip.current { background: var(--accent-orange); }
+
+  .quiz-q-num { font-size: 11px; color: var(--text-light); margin-bottom: 2px; }
+  .quiz-q-text { font-family: var(--trebuchet); font-size: 16px; font-weight: bold; color: var(--bg-nav); margin-bottom: 10px; line-height: 1.35; }
+  .quiz-options { display: flex; flex-direction: column; gap: 6px; }
+  .quiz-option {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px; border: 1px solid var(--border-light); border-radius: 2px;
+    cursor: pointer; font-size: 12px; line-height: 1.45; background: #fff;
+    transition: background .15s, border-color .15s;
+  }
+  .quiz-option:hover { background: #eef3f8; border-color: var(--border-module); }
+  .quiz-option.selected { background: #e3ecf5; border-color: var(--bg-module-header); font-weight: bold; }
+  .quiz-radio {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid var(--border-module); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .quiz-option.selected .quiz-radio { border-color: var(--bg-module-header); }
+  .quiz-option.selected .quiz-radio::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--bg-module-header); }
+
+  .quiz-nav { display: flex; justify-content: space-between; margin-top: 14px; }
+  .quiz-nav-btn {
+    font: 12px var(--verdana); padding: 6px 16px; border: 1px solid var(--border-module);
+    border-radius: 2px; cursor: pointer; background: #fff; color: var(--text-body);
+    transition: background .15s;
+  }
+  .quiz-nav-btn:hover { background: #eef3f8; }
+  .quiz-nav-btn.primary { background: var(--bg-module-header); color: #fff; border-color: var(--bg-module-header); font-weight: bold; }
+  .quiz-nav-btn.primary:hover { background: var(--bg-nav); }
+  .quiz-nav-btn:disabled { opacity: .4; cursor: default; }
+
+  .result-card { display: none; border: 2px solid; border-radius: 3px; overflow: hidden; animation: resultPop .35s ease-out; }
+  .result-card.show { display: block; }
+  .result-card-header { padding: 6px 14px; color: #fff; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; }
+  .result-card-body { padding: 14px 16px; }
+  .result-era { font-family: var(--trebuchet); font-size: 30px; line-height: 1.15; font-weight: bold; margin-bottom: 8px; }
+  .result-desc { font-size: 12px; margin-bottom: 10px; }
+  .result-photo-style { font-size: 12px; padding: 8px 12px; background: #eef3f8; border-left: 3px solid; margin-bottom: 10px; }
+  .result-embed-label { font-size: 11px; color: var(--text-light); margin-bottom: 3px; }
+  .result-embed-code { font: 11px "Courier New", monospace; background: #fff; border: 1px dashed var(--border-module); padding: 8px; border-radius: 2px; word-break: break-all; color: var(--text-light); cursor: pointer; }
+  .result-embed-code:hover { background: #eef3f8; }
+  .result-retake { font-size: 12px; margin-top: 10px; display: inline-block; }
+
+  /* ============ SIDEBAR ============ */
+  .chart-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .chart-table th, .chart-table td { text-align: left; padding: 5px 0; border-top: 1px solid var(--border-light); }
+  .chart-table tr:first-child th, .chart-table tr:first-child td { border-top: 0; }
+  .chart-table th { color: var(--bg-module-header); width: 96px; padding-right: 10px; }
+  .side-note { font-size: 12px; color: var(--text-light); margin-top: 10px; }
+  .facts { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .facts th, .facts td { text-align: left; vertical-align: top; padding: 6px 0; border-top: 1px solid var(--border-light); }
+  .facts tr:first-child th, .facts tr:first-child td { border-top: 0; }
+  .facts th { color: var(--bg-module-header); width: 96px; padding-right: 10px; }
+
+  .footer { text-align: center; padding: 8px 16px 24px; font-size: 11px; color: #556; }
+  .footer a { color: #445; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tile img, .glow, .frame rect, .sign-btn, .compat-meter-fill { transition: none !important; }
+    .tile:hover img, .sign-btn:hover { transform: none; }
+    .quiz-card, .compat-result, .result-card { animation: none; }
+  }
+
+  /* Phone and small tablet: one column; the photo tucks away, the form stays near the top */
+  @media (max-width: 800px) {
+    .layout { grid-template-columns: 1fr; }
+    .side-photo { display: none; }
+    .sign-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .sign-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .hello .btn { width: 100%; }
+  }
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-94JMP16XXY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-94JMP16XXY');
+</script>
+</head>
+<body>
+
+<header class="top-bar" role="banner">
+  <div class="top-bar-inner">
+    <a href="/" class="top-bar-logo">joe<span>graham</span></a>
+    <nav class="top-bar-nav" aria-label="Primary navigation">
+      <a href="/portfolio.html">Portfolio</a>
+      <a href="/journal.html" class="active" aria-current="page">Journal</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="layout">
+
+    <!-- ============ LEFT: THE CONVERSATION ============ -->
+    <div>
+      <section class="module">
+        <div class="module-header"><span><a href="/journal.html" style="color:#fff">Journal</a> &rsaquo; Off the Clock</span></div>
+        <div class="module-body hello">
+          <div>
+            <h1>Off the Clock</h1>
+            <p>The lighter side of the journal. Take the Bowie quiz, check your sign against mine, and read a few things you didn't need to know about me.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ASTROLOGY COMPATIBILITY ============ -->
+      <section class="module" aria-labelledby="compat-h">
+        <div class="module-header"><span id="compat-h">Are We Compatible?</span><small>&#9810;&#xFE0E; Aquarius here</small></div>
+        <div class="module-body">
+          <p class="lede">I'm an <strong>Aquarius</strong>. Pick your sign and see how a shoot together would go.</p>
+          <div class="sign-grid" id="signGrid"></div>
+          <div class="compat-result" id="compatResult" aria-live="polite">
+            <div class="compat-rating" id="compatRating"></div>
+            <div class="compat-meter"><div class="compat-meter-fill" id="compatMeter" style="width:0%"></div></div>
+            <div class="compat-text" id="compatText"></div>
+            <div class="compat-verdict" id="compatVerdict"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BOWIE QUIZ ============ -->
+      <section class="module" aria-labelledby="quiz-h">
+        <div class="module-header"><span id="quiz-h">Which David Bowie Era Are You?</span><small>A quiz by Joe</small></div>
+        <div class="module-body">
+          <div id="bowieQuiz">
+            <div class="quiz-progress" id="quizProgress">
+              <div class="quiz-pip current"></div>
+              <div class="quiz-pip"></div>
+              <div class="quiz-pip"></div>
+              <div class="quiz-pip"></div>
+              <div class="quiz-pip"></div>
+            </div>
+
+            <div class="quiz-stepper" id="quizStepper">
+
+              <div class="quiz-card active" data-q="0">
+                <div class="quiz-q-num">Question 1 of 5</div>
+                <div class="quiz-q-text">A client gives you total creative freedom. What do you do first?</div>
+                <div class="quiz-options">
+                  <label class="quiz-option" onclick="selectOption(this,0,'ziggy')"><div class="quiz-radio"></div>Something nobody's ever seen before. Blow their minds.</label>
+                  <label class="quiz-option" onclick="selectOption(this,0,'duke')"><div class="quiz-radio"></div>Strip it down. One light source. Maximum control.</label>
+                  <label class="quiz-option" onclick="selectOption(this,0,'berlin')"><div class="quiz-radio"></div>Wander around until something finds me.</label>
+                  <label class="quiz-option" onclick="selectOption(this,0,'dance')"><div class="quiz-radio"></div>Make it fun. Life's too short for moody everything.</label>
+                </div>
+              </div>
+
+              <div class="quiz-card" data-q="1">
+                <div class="quiz-q-num">Question 2 of 5</div>
+                <div class="quiz-q-text">Pick a way to spend a Saturday:</div>
+                <div class="quiz-options">
+                  <label class="quiz-option" onclick="selectOption(this,1,'ziggy')"><div class="quiz-radio"></div>Thrift stores, costume shops, building something weird</label>
+                  <label class="quiz-option" onclick="selectOption(this,1,'duke')"><div class="quiz-radio"></div>Alone with a book and good lighting</label>
+                  <label class="quiz-option" onclick="selectOption(this,1,'berlin')"><div class="quiz-radio"></div>Driving with no destination, windows down</label>
+                  <label class="quiz-option" onclick="selectOption(this,1,'dance')"><div class="quiz-radio"></div>Friends, music, maybe a cookout</label>
+                </div>
+              </div>
+
+              <div class="quiz-card" data-q="2">
+                <div class="quiz-q-num">Question 3 of 5</div>
+                <div class="quiz-q-text">Your photos are in a gallery. What's the vibe?</div>
+                <div class="quiz-options">
+                  <label class="quiz-option" onclick="selectOption(this,2,'ziggy')"><div class="quiz-radio"></div>Immersive installation — projections, music, the works</label>
+                  <label class="quiz-option" onclick="selectOption(this,2,'duke')"><div class="quiz-radio"></div>White walls, perfect frames, nothing competes with the work</label>
+                  <label class="quiz-option" onclick="selectOption(this,2,'berlin')"><div class="quiz-radio"></div>Unfinished space, prints tacked to raw walls, ambient sound</label>
+                  <label class="quiz-option" onclick="selectOption(this,2,'blackstar')"><div class="quiz-radio"></div>Dark room, no labels, let them feel their way through</label>
+                </div>
+              </div>
+
+              <div class="quiz-card" data-q="3">
+                <div class="quiz-q-num">Question 4 of 5</div>
+                <div class="quiz-q-text">Someone calls your work "weird." You feel:</div>
+                <div class="quiz-options">
+                  <label class="quiz-option" onclick="selectOption(this,3,'ziggy')"><div class="quiz-radio"></div>Thrilled. That's the point.</label>
+                  <label class="quiz-option" onclick="selectOption(this,3,'duke')"><div class="quiz-radio"></div>Unbothered. Their taste isn't my problem.</label>
+                  <label class="quiz-option" onclick="selectOption(this,3,'blackstar')"><div class="quiz-radio"></div>Good. I wasn't making it for them.</label>
+                  <label class="quiz-option" onclick="selectOption(this,3,'dance')"><div class="quiz-radio"></div>A little bummed honestly, but I'd move on</label>
+                </div>
+              </div>
+
+              <div class="quiz-card" data-q="4">
+                <div class="quiz-q-num">Question 5 of 5</div>
+                <div class="quiz-q-text">Pick an album (doesn't have to be Bowie):</div>
+                <div class="quiz-options">
+                  <label class="quiz-option" onclick="selectOption(this,4,'ziggy')"><div class="quiz-radio"></div>Something loud, theatrical, and over the top</label>
+                  <label class="quiz-option" onclick="selectOption(this,4,'duke')"><div class="quiz-radio"></div>Something cold, precise, and elegant</label>
+                  <label class="quiz-option" onclick="selectOption(this,4,'berlin')"><div class="quiz-radio"></div>Something ambient that changes every time you listen</label>
+                  <label class="quiz-option" onclick="selectOption(this,4,'blackstar')"><div class="quiz-radio"></div>Something that makes you sit in silence after it ends</label>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="quiz-nav">
+              <button class="quiz-nav-btn" id="quizPrev" onclick="quizNav(-1)" disabled>◀ Back</button>
+              <button class="quiz-nav-btn primary" id="quizNext" onclick="quizNav(1)" disabled>Next ▶</button>
+            </div>
+          </div>
+
+          <div class="result-card" id="bowieResult">
+            <div class="result-card-header" id="resultHeader"></div>
+            <div class="result-card-body">
+              <div class="result-era" id="resultEra"></div>
+              <div class="result-desc" id="resultDesc"></div>
+              <div class="result-photo-style" id="resultPhotoStyle"></div>
+              <div class="result-embed-box">
+                <div class="result-embed-label">Copy this to your page:</div>
+                <div class="result-embed-code" id="resultEmbed" onclick="copyEmbed()" title="Click to copy"></div>
+              </div>
+              <a href="#" class="result-retake" onclick="retakeBowie(); return false;">Retake the quiz</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ RIGHT: THE SIDEBAR ============ -->
+    <aside>
+      <div class="module side-photo">
+        <a class="tile" href="/portfolio.html#tracks-sunset" aria-label="The Iron Vein, Alabama"><img src="/photos/web/tracks_sunset.jpg" width="840" height="840" alt="Railroad tracks curving through green Alabama woods at sunset." style="object-position:62% 50%" decoding="async"><span class="glow"></span><svg class="frame" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" pathLength="100"/></svg><span class="cap" aria-hidden="true">The Iron Vein<small>Alabama</small></span></a>
+        <div class="social">
+          <a href="https://www.instagram.com/josephlgraham/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+          <a href="https://www.facebook.com/josephlgraham" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+          <a href="https://www.threads.com/@josephlgraham" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a>
+          <a href="https://www.tiktok.com/@dwerked" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+        </div>
+      </div>
+
+      <section class="module" aria-labelledby="chart-h">
+        <div class="module-header"><span id="chart-h">Joe's Chart</span></div>
+        <div class="module-body">
+          <table class="chart-table">
+            <tr><th scope="row">&#9737; Sun</th><td>Aquarius 2°24'</td></tr>
+            <tr><th scope="row">&#9789; Moon</th><td>Taurus 11°51'</td></tr>
+            <tr><th scope="row">&uarr; Rising</th><td>Cancer</td></tr>
+            <tr><th scope="row">&#9791; Mercury</th><td>Capricorn 17°58'</td></tr>
+            <tr><th scope="row">&#9792; Venus</th><td>Aquarius 21°36'</td></tr>
+            <tr><th scope="row">&#9794; Mars</th><td>Pisces 4°17'</td></tr>
+            <tr><th scope="row">&#9795; Jupiter</th><td>Sagittarius 5°09'</td></tr>
+            <tr><th scope="row">&#9796; Saturn</th><td>Scorpio 4°04'</td></tr>
+          </table>
+          <p class="side-note">Translation: Stubborn visionary with big feelings he'll express through photographs instead of words. Cancer rising means he'll probably feed you if you visit.</p>
+        </div>
+      </section>
+
+      <section class="module" aria-labelledby="facts-h">
+        <div class="module-header"><span id="facts-h">Quick Facts</span></div>
+        <div class="module-body">
+          <table class="facts">
+            <tr><th scope="row">Bowie era</th><td>Berlin Trilogy (obviously)</td></tr>
+            <tr><th scope="row">Camera</th><td>Fujifilm</td></tr>
+            <tr><th scope="row">Mercury Rx policy</th><td>Emails may be late</td></tr>
+            <tr><th scope="row">Will trade photos for</th><td>Interesting stories</td></tr>
+            <tr><th scope="row">Won't shoot</th><td>Boring things on purpose</td></tr>
+          </table>
+        </div>
+      </section>
+    </aside>
+
+  </div>
+</main>
+
+<footer class="footer">&copy; 2026 Joe Graham &middot; <a href="/legal.html">Legal &amp; Privacy</a></footer>
+
+<script>
+// ============================================================
+// BOWIE QUIZ — Card Stepper
+// ============================================================
+const bowieAnswers = [null,null,null,null,null];
+let currentQ = 0;
+const totalQ = 5;
+
+function selectOption(el, qIndex, era) {
+  bowieAnswers[qIndex] = era;
+  const card = el.closest('.quiz-card');
+  card.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  updateQuizNav();
+}
+
+function updateQuizNav() {
+  const prevBtn = document.getElementById('quizPrev');
+  const nextBtn = document.getElementById('quizNext');
+  prevBtn.disabled = currentQ === 0;
+
+  if (currentQ === totalQ - 1) {
+    nextBtn.textContent = 'Get Your Result ⚡';
+    nextBtn.disabled = bowieAnswers[currentQ] === null;
+  } else {
+    nextBtn.textContent = 'Next ▶';
+    nextBtn.disabled = bowieAnswers[currentQ] === null;
+  }
+}
+
+function quizNav(dir) {
+  if (dir === 1 && currentQ === totalQ - 1) {
+    scoreBowieQuiz();
+    return;
+  }
+
+  currentQ += dir;
+  if (currentQ < 0) currentQ = 0;
+  if (currentQ >= totalQ) currentQ = totalQ - 1;
+
+  const cards = document.querySelectorAll('.quiz-card');
+  cards.forEach(c => c.classList.remove('active'));
+  cards[currentQ].classList.add('active');
+
+  // Update progress pips
+  const pips = document.querySelectorAll('.quiz-pip');
+  pips.forEach((p, i) => {
+    p.className = 'quiz-pip';
+    if (i < currentQ) p.classList.add('done');
+    if (i === currentQ) p.classList.add('current');
+  });
+
+  updateQuizNav();
+}
+
+const bowieResults = {
+  ziggy: {
+    era: '⚡ Ziggy Stardust Era',
+    color: '#e63946', headerBg: '#c1121f',
+    desc: "You're a maximalist. You show up loud, you commit to the bit, and you'd rather be too much than not enough. You probably own at least one item of clothing that makes people stare.",
+    photoStyle: "Your photography style: High-concept, theatrical, bold color. You don't take photos — you build worlds and then photograph them.",
+    embed: "I got Ziggy Stardust on Joe Graham's Bowie Quiz ⚡ joegraham.studio/journal/off-the-clock"
+  },
+  duke: {
+    era: '🎩 The Thin White Duke',
+    color: '#2b2d42', headerBg: '#1a1a2e',
+    desc: "Controlled. Precise. A little intimidating. You walk into a room and people straighten up. You've never once said 'it's fine' when it wasn't fine. Your taste is impeccable and you know it.",
+    photoStyle: "Your photography style: Minimalist, clinical, devastating. One light, one subject, nowhere to hide. Every frame is deliberate.",
+    embed: "I got The Thin White Duke on Joe Graham's Bowie Quiz 🎩 joegraham.studio/journal/off-the-clock"
+  },
+  berlin: {
+    era: '🌃 Berlin Trilogy',
+    color: '#457b9d', headerBg: '#1d3557',
+    desc: "You're the one who moved to a new city and didn't tell anyone. You make things that don't fully make sense until the third time through. Process over product. The journey is the whole point.",
+    photoStyle: "Your photography style: Atmospheric, textural, patient. You wait for the light to do something weird and then you catch it. Your best work happens when you stop trying.",
+    embed: "I got Berlin Trilogy on Joe Graham's Bowie Quiz 🌃 joegraham.studio/journal/off-the-clock"
+  },
+  dance: {
+    era: '🕺 Let\'s Dance Era',
+    color: '#e76f51', headerBg: '#c44536',
+    desc: "You're here for a good time. You make serious things feel accessible. People actually want to hang out with you, which is more rare than you think. You've never met a dance floor you didn't like.",
+    photoStyle: "Your photography style: Warm, joyful, human. You make people look like the best version of themselves. Everyone relaxes when you're behind the camera.",
+    embed: "I got Let's Dance Era on Joe Graham's Bowie Quiz 🕺 joegraham.studio/journal/off-the-clock"
+  },
+  blackstar: {
+    era: '★ Blackstar',
+    color: '#6c757d', headerBg: '#212529',
+    desc: "You're thinking about things most people avoid. You sit with the heavy stuff. Your work isn't easy to look at but it's impossible to forget. You've probably made someone cry with something you made, and you're not sorry about it.",
+    photoStyle: "Your photography style: Raw, unflinching, transcendent. You photograph what's really there, not what people wish was there. Your portfolio makes people go quiet.",
+    embed: "I got ★ Blackstar on Joe Graham's Bowie Quiz joegraham.studio/journal/off-the-clock"
+  }
+};
+
+function scoreBowieQuiz() {
+  const counts = {};
+  bowieAnswers.forEach(a => { if(a) counts[a] = (counts[a]||0)+1; });
+  const winner = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0][0];
+  const result = bowieResults[winner];
+
+  document.getElementById('bowieQuiz').style.display = 'none';
+  const card = document.getElementById('bowieResult');
+  card.style.borderColor = result.color;
+  document.getElementById('resultHeader').style.background = result.headerBg;
+  document.getElementById('resultHeader').textContent = 'YOUR RESULT';
+  document.getElementById('resultEra').textContent = result.era;
+  document.getElementById('resultEra').style.color = result.color;
+  document.getElementById('resultDesc').textContent = result.desc;
+  document.getElementById('resultPhotoStyle').textContent = result.photoStyle;
+  document.getElementById('resultPhotoStyle').style.borderLeftColor = result.color;
+  document.getElementById('resultEmbed').textContent = result.embed;
+  card.classList.add('show');
+
+}
+
+function retakeBowie() {
+  bowieAnswers.fill(null);
+  currentQ = 0;
+  document.getElementById('bowieResult').classList.remove('show');
+  document.getElementById('bowieQuiz').style.display = 'block';
+  document.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+  document.querySelectorAll('.quiz-card').forEach((c,i) => { c.classList.toggle('active', i===0); });
+  const pips = document.querySelectorAll('.quiz-pip');
+  pips.forEach((p,i) => { p.className = 'quiz-pip'; if(i===0) p.classList.add('current'); });
+  updateQuizNav();
+}
+
+function copyEmbed() {
+  const text = document.getElementById('resultEmbed').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const el = document.getElementById('resultEmbed');
+    const orig = el.textContent;
+    el.textContent = '✓ Copied!';
+    setTimeout(()=>{ el.textContent = orig; }, 1500);
+  });
+}
+
+// ============================================================
+// ASTROLOGY COMPATIBILITY
+// ============================================================
+const signs = [
+  {name:'Aries',emoji:'♈'},{name:'Taurus',emoji:'♉'},{name:'Gemini',emoji:'♊'},
+  {name:'Cancer',emoji:'♋'},{name:'Leo',emoji:'♌'},{name:'Virgo',emoji:'♍'},
+  {name:'Libra',emoji:'♎'},{name:'Scorpio',emoji:'♏'},{name:'Sagittarius',emoji:'♐'},
+  {name:'Capricorn',emoji:'♑'},{name:'Aquarius',emoji:'♒'},{name:'Pisces',emoji:'♓'},
+];
+
+const compatData = {
+  'Aries':{pct:72,text:"Fire meets fixed air. You'll push me to move faster and I'll push back. Sparks fly — literally. Our shoots would have incredible energy but we'd argue about the edit.",verdict:"Chaotic but fun"},
+  'Taurus':{pct:91,text:"My Moon is in your sign. I get you on a gut level. We'd spend half the shoot talking about food and the other half making something beautiful without rushing. Dream client energy.",verdict:"Let's do this"},
+  'Gemini':{pct:78,text:"You've got twelve ideas and I've got twelve more. We'd brainstorm for three hours and shoot for one. The results would be unexpected and genuinely weird in the best way.",verdict:"Bring snacks and a notepad"},
+  'Cancer':{pct:88,text:"My rising sign. We'd click immediately. You'd trust me with the vulnerable stuff. The portraits would be the kind that make people cry when they see them. In a good way.",verdict:"Natural fit"},
+  'Leo':{pct:65,text:"You want to be seen and I want to see things. Sounds compatible until you realize we're both stubborn about the vision. If we align, it's magic. If not, it's a standoff.",verdict:"High ceiling, low floor"},
+  'Virgo':{pct:82,text:"You'll notice the one crooked thing in the frame and I'll love you for it. Detail-oriented squared. We'd deliver something technically flawless that also has soul.",verdict:"Precision team"},
+  'Libra':{pct:70,text:"You want beauty and I want truth. Sometimes those are the same thing and sometimes they fight. You'd push me toward elegance, I'd push you toward edge. Good tension.",verdict:"Creative friction"},
+  'Scorpio':{pct:85,text:"Saturn in Scorpio over here — I live in your territory. You don't do surface level and neither do I. The work would be intense, emotionally loaded, and unforgettable.",verdict:"Go deep or go home"},
+  'Sagittarius':{pct:80,text:"My Jupiter is in your sign. You expand everything you touch. Adventure shoots, travel stories, something with scope. You'd drag me somewhere I'd never go alone and it'd be the best portfolio piece I have.",verdict:"Pack a bag"},
+  'Capricorn':{pct:76,text:"Mercury in Cap here — I speak your language when it comes to getting things done. You want results, I deliver. Professional, efficient, and we'd both actually meet the deadline.",verdict:"Business handshake energy"},
+  'Aquarius':{pct:68,text:"Two Aquarians is either brilliant or a disaster. We'd be so busy being original that we'd forget to actually shoot. If one of us stays grounded, we'd make something nobody else could.",verdict:"Needs a tiebreaker"},
+  'Pisces':{pct:90,text:"Mars in Pisces — you're where my drive lives. We'd float into a shoot with no plan and come out with something that looks like a dream. You trust the process. I trust you.",verdict:"Magic happens here"},
+};
+
+const signGrid = document.getElementById('signGrid');
+signs.forEach(sign => {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'sign-btn';
+  btn.innerHTML = `<span class="sign-emoji">${sign.emoji}&#xFE0E;</span><span class="sign-name">${sign.name}</span>`;
+  btn.onclick = () => showCompat(sign.name, btn);
+  signGrid.appendChild(btn);
+});
+
+function showCompat(signName, btn) {
+  document.querySelectorAll('.sign-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  const data = compatData[signName];
+  const result = document.getElementById('compatResult');
+  document.getElementById('compatRating').textContent = signName+' + Aquarius: '+data.pct+'%';
+  document.getElementById('compatMeter').style.width = '0%';
+  let borderColor, verdictBg;
+  if(data.pct>=85){borderColor='#2d6a4f';verdictBg='#d4edda';}
+  else if(data.pct>=70){borderColor='#e76f51';verdictBg='#fff3cd';}
+  else{borderColor='#c44536';verdictBg='#f8d7da';}
+  result.style.borderColor = borderColor;
+  result.style.background = '#fafafa';
+  document.getElementById('compatText').textContent = data.text;
+  document.getElementById('compatVerdict').textContent = '→ '+data.verdict;
+  document.getElementById('compatVerdict').style.background = verdictBg;
+  result.classList.add('show');
+  setTimeout(()=>{ document.getElementById('compatMeter').style.width = data.pct+'%'; },100);
+}
+
+// Init quiz nav state
+updateQuizNav();
+</script>
+
+</body>
+</html>
