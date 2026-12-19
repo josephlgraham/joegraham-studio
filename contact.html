@@ -93,7 +93,10 @@
   }
 
   .container { max-width: 1000px; margin: 0 auto; padding: 20px 16px 8px; }
-  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: stretch; }
+  /* both columns end on the same line: the last card in each stretches to fill */
+  .layout > div, .layout > aside { display: flex; flex-direction: column; }
+  .layout > div > .module:last-child, .layout > aside > .module:last-child { flex: 1; }
 
   .module {
     background: var(--bg-module);
