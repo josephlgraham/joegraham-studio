@@ -82,3 +82,6 @@ h2{font-size:22px}
 
 /* footer */
 .footer,footer{font-family:var(--q-sans);font-size:13px;color:var(--q-muted);border-top:0}
+
+/* one size for every page's main title (19 Dec 2026) */
+h1.page-title{font-family:var(--q-sans)!important;font-size:30px!important;line-height:1.15!important;font-weight:600!important;color:var(--q-navy)!important;letter-spacing:-.01em;margin:0!important;padding:0}
