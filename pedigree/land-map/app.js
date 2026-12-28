@@ -157,7 +157,7 @@ function init() {
   function svLineXY(ln, ch) { var f = Math.min(ch, 80) / 80, g = ln.geom, s = g[0], side = g[1]; return side === 'S' ? bil(s, 1 - f, 0) : side === 'N' ? bil(s, 1 - f, 1) : bil(s, 0, 1 - f); }
   function treeTable(ts) { return '<div class="tbl"><table><thead><tr><th>Tree as written</th><th>Bearing</th><th>Dist.</th><th>Label</th></tr></thead><tbody>' +
     ts.map(function (t) { return '<tr><td>' + esc(t.species_written) + (t.flag ? ' <em>[' + esc(t.flag) + ']</em>' : '') + '</td><td>' + esc(t.bearing) + '</td><td>' + esc(t.dist) + '</td><td>' + esc(t.label) + '<br><span class="src">' + esc(t.decoding) + '</span></td></tr>'; }).join('') + '</tbody></table></div>'; }
-  var SVPERM = 'Alabama Secretary of State Land Records, original field notes for T15S R3W. Personal use only: written permission naming the publication is needed before any image or transcription goes in the book or on a public page.';
+  var SVPERM = 'Alabama Secretary of State Land Records, original field notes for T15S R3W.';
   function svPost(p) { openCard('<h2>' + esc(p.name) + '</h2><p class="legal">' + esc(p.page) + ' · ' + esc(p.kind) + ' · sections ' + p.sections.join(', ') + '</p><div class="tags">' + tag(p.status, 'Trees') + tag('Approximate', 'Position') + (p.needs_recheck ? tag('Unresolved', 'Needs recheck') : '') + '</div>' + treeTable(p.trees) + (p.note ? '<p>' + esc(p.note) + '</p>' : '') +
     '<p class="src">Trees are listed NE, SE, SW, NW as written. Distance is probably chains with decimals (Unresolved). "1/4 S" is not explained on the pages (Unresolved). Position: on today\'s section grid, not at the 1821 post.</p><p class="src">' + SVPERM + '</p>'); }
   function svX(ln, e) { openCard('<h2>' + (e.water && e.water.indexOf('creek') === 0 ? 'Creek' : 'Branch') + ' crossed at ' + e.chain.toFixed(2) + ' chains</h2><p class="legal">' + esc(ln.name) + ' · ' + esc(ln.page) + '</p><div class="tags">' + tag('Documented', 'As written') + tag('Approximate', 'Position') + '</div><dl><dt>As written</dt><dd>"' + esc(e.text) + '"</dd><dt>Width</dt><dd>' +
@@ -171,7 +171,7 @@ function init() {
       if (e.kind === 'land') land.push('<li>' + esc(l.bounds) + ', from ' + (e.chain || 0).toFixed(2) + ' chains: ' + esc(e.land) + (e.rate ? ', ' + esc(e.rate) + ' rate' : '') + (e.timber ? '; timber ' + esc(e.timber) : '') + ' (' + esc(l.page) + ')</li>'); }); });
     var b = L.latLngBounds([bil(+sec, 0, 0), bil(+sec, 1, 1)]); map.flyToBounds(b.pad(.1), { duration: .6 });
     openCard('<h2>Section ' + sec + ', 1821 survey</h2><p class="legal">Pages ' + esc(c.pages) + '</p><div class="tags">' + tag('Documented', 'As written') + tag('Approximate', 'Positions') + '</div><h3>Trees at the posts around the section (' + posts.length + ' posts, ' + n + ' trees)</h3><p>' + esc(fmt) + '</p><h3>Creeks and branches crossed</h3>' +
-      (feats.length ? '<ul>' + feats.join('') + '</ul>' : '<p>None written on the lines in hand.</p>') + '<h3>Land as written</h3><ul>' + land.join('') + '</ul><h3>Not in hand</h3><ul>' + c.missing.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul><p class="src">Counts are of trees at posts only. ' + SVPERM + '</p>'); }
+      (feats.length ? '<ul>' + feats.join('') + '</ul>' : '<p>None written on the lines I have.</p>') + '<h3>Land as written</h3><ul>' + land.join('') + '</ul><h3>Pages I do not have</h3><ul>' + c.missing.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul><p class="src">Counts are of trees at posts only. ' + SVPERM + '</p>'); }
   var svDrawn = false;
   function svDraw() { if (svDrawn || !SV) return; svDrawn = true;
     SV.lines.forEach(function (ln) { var Ls = ln.entries.filter(function (e) { return e.kind === 'land'; });
@@ -186,7 +186,7 @@ function init() {
   function svIntro() { openCard('<h2>The 1821 survey</h2><p class="legal">Original GLO field notes, T15S R3W · deputy surveyor "[H.?] Clements" · notes closed 22 Jun 1821 (p363)</p><div class="tags">' + tag('Documented', 'Trees and notes') + tag('Approximate', 'Every position') + '</div>' +
     '<p>Diamonds are posts with witness trees (solid: section corners; open: half mile or quarter posts). Blue circles are creek crossings; open circles are branches. Colored strokes along the lines are the land as written: brown hilly, gold rolling, green level; thick is 2nd rate, dashed is rate not restated.</p>' +
     '<p>Open a section card:</p><p>' + Object.keys(SV.cards).map(function (k) { return '<button type="button" class="btn small" data-svcard="' + k + '">Section ' + k + '</button>'; }).join(' ') + '</p>' +
-    '<p class="src">The dates the lines were run: Unresolved. Not in hand: pp348-349, 352-353, 360-361. ' + SVPERM + '</p>', false); }
+    '<p class="src">The dates the lines were run: Unresolved. I do not have pp348-349, 352-353, 360-361. ' + SVPERM + '</p>', false); }
 
   /* ---------- layer switches ---------- */
   var on = {};
