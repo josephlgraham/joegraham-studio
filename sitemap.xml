@@ -184,6 +184,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://joegraham.studio/brand-photography.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://joegraham.studio/photos/web/drink_shot.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://joegraham.studio/contact.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>yearly</changefreq>

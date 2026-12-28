@@ -249,7 +249,7 @@
         <div class="module-body hello">
           <div>
             <h1 class="page-title">Book a shoot</h1>
-            <p>I photograph portraits, brands and businesses, events, and places, in Birmingham and across Alabama. I travel for the right project.</p>
+            <p>I photograph portraits, <a href="/brand-photography.html">brands and businesses</a>, events, and places, in Birmingham and across Alabama. I travel for the right project.</p>
           </div>
         </div>
       </section>
@@ -341,6 +341,11 @@
 // Sends the form to Joe's inbox through FormSubmit without leaving the page.
 // If that fails for any reason, the visitor gets a link that opens the same message in their own email app.
 const FORM_URL = 'https://formsubmit.co/ajax/josephlgraham@gmail.com';
+
+// Links from the brand photography page arrive with the type of shoot already chosen.
+if (new URLSearchParams(location.search).get('type') === 'brand') {
+  document.getElementById('contactType').value = 'Brand or commercial';
+}
 
 function setNote(text, bad) {
   const note = document.getElementById('formNote');
