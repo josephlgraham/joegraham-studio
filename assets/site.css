@@ -10,11 +10,9 @@
 /* page background: soft light top-left, gentle fade down */
 body{min-height:100vh;background-color:var(--bg-page,#C4D1DF);background-image:radial-gradient(circle at 12% 10%,rgba(255,255,255,.3),transparent 25rem),linear-gradient(180deg,rgba(255,255,255,.12) 0%,transparent 42%,rgba(0,0,0,.05) 100%)}
 
-/* The masthead: one copy for every page with a top bar.
-   The wordmark sits exactly where it sits in the homepage sidebar
-   (20px down, 30px in, 38px), so moving between pages it stays put.
-   The nav rides the bottom of the bar. Below 1000px the homepage
-   sidebar turns into this same bar. */
+/* The masthead: one copy for every page. At 1000px and up it is a
+   sidebar down the left (see THE SIDEBAR at the end of this file);
+   below that it is a bar across the top. */
 .top-bar{background:#003471;border-bottom:1px solid #001a33;box-shadow:0 2px 8px rgba(0,26,51,.2);position:sticky;top:0;z-index:100;padding:20px 0 12px;padding-top:calc(20px + env(safe-area-inset-top,0px))}
 .top-bar-inner{padding:0 28px 0 30px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:4px 12px}
 .top-bar-logo,.top-bar-logo:hover{font-family:"Trebuchet MS",Trebuchet,"Segoe UI",sans-serif;font-size:38px;font-weight:bold;line-height:1;letter-spacing:-.5px;color:#fff;text-decoration:none}
@@ -96,7 +94,6 @@ h1.page-title{font-family:var(--q-sans)!important;font-size:30px!important;line-
 @media (max-width:699px){
   .top-bar-nav{gap:0 14px}
   .top-bar-nav a{font-size:12px;letter-spacing:.05em}
-  .nav-x{display:none}
 }
 /* white text needs a deeper orange than the logo's (4.9 to 1) */
 .btn.primary,.tap-pill,.tag span{background:#c44f00;border-color:#c44f00}
@@ -111,3 +108,60 @@ h1.page-title{font-family:var(--q-sans)!important;font-size:30px!important;line-
 .permalink,.post-foot,.checked,.map-cap{font-size:12px}
 .sources,.hl span,.trip-dl{font-size:13px}
 .lyric{font-family:var(--q-sans);font-size:14.5px}
+
+/* ===================================================================
+   THE SIDEBAR (28 Dec 2026). The same menu, in the same place, on every
+   page: down the left at 1000px and up, across the top below that.
+   The family archive is not in the menu. It has its own door, above
+   the social links: in the sidebar, or in the page footer on phones.
+   =================================================================== */
+.top-bar-h{margin:0;font-size:inherit;line-height:1}
+.top-bar-tagline,.top-bar-foot{display:none}
+
+/* the way into the archive: plain, with a sliver of the Graham tartan
+   showing at the edge, which opens across the button on hover */
+.archive-door{position:relative;display:flex;align-items:center;min-height:44px;padding:6px 14px 6px 22px;overflow:hidden;
+  font-size:14px;line-height:1.3;border:1px solid var(--q-rule);border-radius:2px;color:var(--q-navy);text-decoration:none;isolation:isolate}
+.archive-door::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(rgba(0,20,45,.2),rgba(0,20,45,.2)),url(/pedigree/art/graham-tartan.jpg) -45px 0/72px;
+  clip-path:inset(0 calc(100% - 8px) 0 0);transition:clip-path .45s cubic-bezier(.2,.7,.2,1)}
+.archive-door:hover,.archive-door:focus-visible{color:#fff;text-decoration:none;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.archive-door:hover::before,.archive-door:focus-visible::before{clip-path:inset(0)}
+.archive-door:focus-visible{outline:2px solid #ff6600;outline-offset:3px}
+
+.site-social{display:flex;flex-wrap:wrap;gap:14px}
+.site-social a{display:block;color:inherit;transition:color .15s,transform .15s}
+.site-social a:hover,.site-social a:focus-visible{color:#ff6600;transform:translateY(-2px)}
+.site-social svg{display:block;width:17px;height:17px;fill:currentColor}
+
+/* phones and tablets: the door, social links and copyright end the page */
+.page-foot{grid-column:1/-1;text-align:center;font-size:13px;color:var(--q-muted);border-top:1px solid var(--q-rule);margin:20px 12px 0;padding:22px 16px 28px}
+.page-foot .archive-door{display:inline-flex;margin-bottom:12px}
+.page-foot .site-social{justify-content:center;gap:4px;margin-bottom:6px;color:var(--q-navy)}
+.page-foot .site-social a{padding:12px}
+.page-foot .site-social svg{width:20px;height:20px}
+.page-foot .legal{color:var(--q-navy)}
+
+@media screen and (min-width:1000px){
+  body{padding-left:250px}
+  .page-foot{display:none}
+  .top-bar{position:fixed;inset:0 auto 0 0;width:250px;padding:0;border:0;overflow-y:auto}
+  .top-bar-inner{box-sizing:border-box;min-height:100%;padding:20px 28px 28px 30px;flex-flow:column nowrap;align-items:stretch;justify-content:flex-start;gap:0}
+  .top-bar-tagline{display:block;margin:14px 0 0;font-size:13px;line-height:1.6;letter-spacing:.02em;color:#9cf}
+  .top-bar-nav{flex-direction:column;align-items:flex-start;gap:4px;margin:36px 0 0}
+  .top-bar-foot{display:block;margin-top:auto;padding-top:32px;font-size:12px;color:#9cf}
+  .top-bar-foot .archive-door{margin-bottom:22px;color:#fff;border-color:rgba(255,255,255,.35)}
+  .top-bar-foot .archive-door:hover{border-color:rgba(255,255,255,.7)}
+  .top-bar-foot .site-social{margin-bottom:14px;color:#c3d1e2}
+  .top-bar-foot .legal{color:#fff;text-decoration:none}
+  .top-bar-foot .legal:hover{text-decoration:underline}
+  /* nothing sits across the top now, so jump links needn't clear it */
+  html{scroll-padding-top:0}
+  .post{scroll-margin-top:20px}
+  .side{top:20px}
+}
+/* trip pages: give the photographs the room on smaller laptops */
+@media screen and (min-width:1000px) and (max-width:1199px){
+  .container:has(> .side){grid-template-columns:220px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.archive-door::before,.site-social a{transition:none}}
