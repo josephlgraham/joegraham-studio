@@ -169,25 +169,31 @@
   }
 
   var timer = null;
-  function run(push) {
+  /* bring the search box and the results under it to the top of the screen (28 Dec 2026) */
+  function reveal() {
+    out.focus({ preventScroll: true });          /* also puts the phone keyboard away */
+    form.scrollIntoView({ block: "start" });
+  }
+  out.setAttribute("tabindex", "-1");
+  function run(push, show) {
     var q = input.value.trim();
     if (push) { try { history.replaceState(null, "", q ? "?q=" + encodeURIComponent(q).replace(/%20/g, "+") : location.pathname); } catch (e) {} }
     document.body.classList.toggle("hub-has-q", !!q);
     if (!q) { out.innerHTML = ""; return; }
     shown = 20;
-    load().then(function () { render(q); }, function () { out.innerHTML = '<p class="hub-none">The search index did not load. Reload the page to try again.</p>'; });
+    load().then(function () { render(q); if (show) reveal(); }, function () { out.innerHTML = '<p class="hub-none">The search index did not load. Reload the page to try again.</p>'; });
   }
   var TYPING = false;
-  form.addEventListener("submit", function (ev) { ev.preventDefault(); filter = "all"; TYPING = false; run(true); });
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); filter = "all"; clearTimeout(timer); TYPING = false; run(true, true); });
   input.addEventListener("input", function () { clearTimeout(timer); filter = "all"; timer = setTimeout(function () { TYPING = true; run(true); }, 180); });
   input.addEventListener("focus", load, { once: true });
   document.addEventListener("click", function (ev) {
     var a = ev.target.closest ? ev.target.closest("[data-q]") : null;
-    if (a) { ev.preventDefault(); input.value = a.getAttribute("data-q"); filter = "all"; TYPING = false; run(true); input.focus(); return; }
+    if (a) { ev.preventDefault(); input.value = a.getAttribute("data-q"); filter = "all"; TYPING = false; run(true, true); return; }
     var f = ev.target.closest ? ev.target.closest("[data-f]") : null;
     if (f && last) { filter = f.getAttribute("data-f"); shown = 20; render(input.value.trim()); var b = out.querySelector('[data-f="' + filter + '"]'); if (b) b.focus(); return; }
     if (ev.target.id === "hub-more") { shown += 20; render(input.value.trim()); }
   });
   var m = location.search.match(/[?&]q=([^&]*)/);
-  if (m) { input.value = decodeURIComponent(m[1].replace(/\+/g, " ")); run(false); }
+  if (m) { input.value = decodeURIComponent(m[1].replace(/\+/g, " ")); run(false, true); }
 })();

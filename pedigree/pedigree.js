@@ -32,22 +32,43 @@
     });
   }
 
-  /* lightbox for document images */
+  /* the menu button on phones and small tablets: opens and closes the side menu (28 Dec 2026) */
+  var side = document.getElementById("pg-side"), sideBtn = side && $(".pg-side-toggle", side);
+  if (sideBtn) {
+    var setMenu = function (open) { side.classList.toggle("is-open", open); sideBtn.setAttribute("aria-expanded", open ? "true" : "false"); };
+    sideBtn.addEventListener("click", function () { setMenu(!side.classList.contains("is-open")); });
+    document.addEventListener("click", function (ev) { if (!side.contains(ev.target) || (ev.target.closest && ev.target.closest(".pg-side li a"))) setMenu(false); });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && side.classList.contains("is-open")) { setMenu(false); sideBtn.focus(); }
+    });
+  }
+
+  /* lightbox for document images. The keyboard moves into it, stays in it, and goes back to the link on closing (28 Dec 2026). */
   var ov = document.getElementById("ov"), im = document.getElementById("ovi");
   if (ov && im) {
-    var close = function () { ov.style.display = "none"; im.removeAttribute("src"); };
+    var opener = null, ovx = document.getElementById("ovx"), ovo = document.getElementById("ovo");
+    var close = function () {
+      if (ov.style.display !== "block") return;
+      ov.style.display = "none"; im.removeAttribute("src"); document.body.classList.remove("ov-open");
+      if (opener) opener.focus({ preventScroll: true });
+      opener = null;
+    };
     document.addEventListener("click", function (ev) {
       var a = ev.target.closest ? ev.target.closest("a.dv") : null;
       if (a) {
         ev.preventDefault();
         im.src = a.href; im.alt = a.getAttribute("data-t") || "";
         document.getElementById("ovt").textContent = a.getAttribute("data-t") || "";
-        document.getElementById("ovo").href = a.href;
-        ov.style.display = "block"; ov.scrollTop = 0; return;
+        ovo.href = a.href; opener = a;
+        ov.style.display = "block"; ov.scrollTop = 0; document.body.classList.add("ov-open"); ovx.focus(); return;
       }
-      if (ev.target.id === "ovx" || ev.target === ov) { ev.preventDefault(); close(); }
+      if (ev.target === ovx || ev.target === ov) { ev.preventDefault(); close(); }
     });
-    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") close(); });
+    document.addEventListener("keydown", function (ev) {
+      if (ov.style.display !== "block") return;
+      if (ev.key === "Escape") close();
+      if (ev.key === "Tab") { ev.preventDefault(); (document.activeElement === ovx ? ovo : ovx).focus(); }
+    });
   }
 
   /* tree explorer: search, open all, close all, jump to a branch */
@@ -135,12 +156,10 @@
   function all(r, s) { return Array.prototype.slice.call(r.querySelectorAll(s)); }
   all(document, ".lifeview").forEach(function (lv) {
     var KEY = "pedigree-lifeview", btns = all(lv, ".lv-switch button");
-    var mq = window.matchMedia ? window.matchMedia("(max-width:700px)") : null;
-    function shown() { return lv.dataset.view || (mq && mq.matches ? "v" : "h"); }
+    function shown() { return lv.dataset.view || "v"; }
     function mark() { btns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.view === shown() ? "true" : "false"); }); }
     try { var saved = window.localStorage.getItem(KEY); if (saved === "v" || saved === "h") lv.dataset.view = saved; } catch (e) {}
     mark();
-    if (mq && mq.addEventListener) mq.addEventListener("change", mark);
     btns.forEach(function (b) {
       b.addEventListener("click", function () {
         lv.dataset.view = b.dataset.view; mark();
