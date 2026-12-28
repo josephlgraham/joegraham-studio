@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact Joe Graham | Photographer | Birmingham, Alabama</title>
-<meta name="description" content="Book Joe Graham, a fine art and commercial photographer in Birmingham, Alabama, for portraits, brand and commercial work, events, and creative projects across Alabama.">
+<meta name="description" content="Book Joe Graham, a photographer in Birmingham, Alabama, for portraits, brand and commercial work, events, and creative projects across Alabama.">
 <meta name="author" content="Joe Graham">
 <meta name="geo.region" content="US-AL">
 <meta name="geo.placename" content="Birmingham, Alabama">
@@ -20,6 +20,8 @@
 <meta property="og:url" content="https://joegraham.studio/contact.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Joe Graham Photography">
+<meta property="og:image" content="https://joegraham.studio/photos/web/pole_beans.jpg">
+<meta property="og:image:alt" content="Pole beans on a bamboo stake, by Joe Graham">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
@@ -178,6 +180,15 @@
   .form-textarea { resize: vertical; min-height: 120px; line-height: 1.5; }
   .form-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
   .form-note { font-size: 11px; color: var(--text-light); }
+  .form-note.bad { color: #8b3a3a; }
+  .trap { position: absolute; left: -9999px; }
+  .form-done h2 { font-size: 20px; margin-bottom: 6px; }
+  .form-done h2:focus { outline: none; }
+  .btn[disabled] { opacity: .6; cursor: default; }
+  .before { margin: 0; }
+  .before dt { font-weight: 600; }
+  .before dd { margin: 0 0 12px; }
+  .before dd:last-child { margin-bottom: 0; }
 
   /* ============ DIRECT DETAILS ============ */
   .details { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -223,6 +234,7 @@
     <nav class="top-bar-nav" aria-label="Primary navigation">
       <a href="/portfolio.html">Portfolio</a>
       <a href="/journal.html">Journal</a>
+      <a href="/pedigree/">Family<span class="nav-x"> archive</span></a>
       <a href="/about.html">About</a>
       <a href="/contact.html" class="active" aria-current="page">Contact</a>
     </nav>
@@ -245,18 +257,22 @@
       <section class="module" aria-labelledby="form-h">
         <div class="module-header"><span id="form-h">Tell me about it</span></div>
         <div class="module-body">
-          <form class="form-grid" id="contactForm" onsubmit="submitForm(event)" novalidate>
+          <!-- Sent by FormSubmit (formsubmit.co) to Joe's email. The page sends it in the background; without JavaScript the form posts normally. -->
+          <form class="form-grid" id="contactForm" action="https://formsubmit.co/josephlgraham@gmail.com" method="POST" onsubmit="submitForm(event)" novalidate>
+            <input type="hidden" name="_subject" id="formSubject" value="Shoot inquiry from joegraham.studio">
+            <input type="hidden" name="_template" value="table">
+            <div class="trap" aria-hidden="true"><label for="formHoney">Leave this empty</label><input type="text" name="_honey" id="formHoney" tabindex="-1" autocomplete="off"></div>
             <div class="form-row">
               <label class="form-label" for="contactName">Name</label>
-              <input type="text" id="contactName" class="form-input" autocomplete="name" required>
+              <input type="text" id="contactName" name="name" class="form-input" autocomplete="name" required>
             </div>
             <div class="form-row">
               <label class="form-label" for="contactEmail">Email</label>
-              <input type="email" id="contactEmail" class="form-input" autocomplete="email" required>
+              <input type="email" id="contactEmail" name="email" class="form-input" autocomplete="email" required>
             </div>
             <div class="form-row">
               <label class="form-label" for="contactType">Type of shoot</label>
-              <select id="contactType" class="form-select">
+              <select id="contactType" name="type_of_shoot" class="form-select">
                 <option value="">Choose one</option>
                 <option>Portraits</option>
                 <option>Brand or commercial</option>
@@ -268,17 +284,31 @@
             </div>
             <div class="form-row">
               <label class="form-label" for="contactDate">Rough date <small>(if you have one)</small></label>
-              <input type="text" id="contactDate" class="form-input" placeholder="A day, a month, or a season">
+              <input type="text" id="contactDate" name="rough_date" class="form-input" placeholder="A day, a month, or a season">
             </div>
             <div class="form-row full">
               <label class="form-label" for="contactMessage">Message</label>
-              <textarea id="contactMessage" class="form-textarea" placeholder="What you have in mind, where it is, and anything else I should know."></textarea>
+              <textarea id="contactMessage" name="message" class="form-textarea" placeholder="What you have in mind, where it is, and anything else I should know."></textarea>
             </div>
             <div class="form-row full form-actions">
               <button type="submit" class="btn primary" id="contactSend">Send</button>
-              <span class="form-note" id="formNote">This opens your email app with the message filled in. I reply in a couple of days.</span>
+              <span class="form-note" id="formNote" role="status">I reply in a couple of days.</span>
             </div>
           </form>
+        </div>
+      </section>
+
+      <section class="module" aria-labelledby="before-h">
+        <div class="module-header"><span id="before-h">Before you write</span></div>
+        <div class="module-body">
+          <dl class="before">
+            <dt>Travel</dt>
+            <dd>I work across central Alabama. Past two hours from Birmingham, I ask that travel and a place to stay be covered.</dd>
+            <dt>Light</dt>
+            <dd>I prefer natural light, so the time of day matters. Tell me if yours is fixed.</dd>
+            <dt>Prints</dt>
+            <dd>Choose "Fine art print" and tell me which photograph from the <a href="/portfolio.html">portfolio</a>.</dd>
+          </dl>
         </div>
       </section>
     </div>
@@ -308,31 +338,68 @@
 <footer class="footer">&copy; 2026 Joe Graham &middot; <a href="/legal.html">Legal &amp; Privacy</a></footer>
 
 <script>
-// The form writes an email in the visitor's own mail app. Nothing is sent from this site.
-function submitForm(e) {
-  e.preventDefault();
-  const v = id => document.getElementById(id).value.trim();
-  const name = v('contactName'), email = v('contactEmail');
+// Sends the form to Joe's inbox through FormSubmit without leaving the page.
+// If that fails for any reason, the visitor gets a link that opens the same message in their own email app.
+const FORM_URL = 'https://formsubmit.co/ajax/josephlgraham@gmail.com';
+
+function setNote(text, bad) {
   const note = document.getElementById('formNote');
+  note.textContent = text;
+  note.classList.toggle('bad', Boolean(bad));
+  return note;
+}
+
+async function submitForm(e) {
+  e.preventDefault();
+  const form = document.getElementById('contactForm');
+  const nameEl = document.getElementById('contactName'), emailEl = document.getElementById('contactEmail');
+  const name = nameEl.value.trim(), email = emailEl.value.trim();
   if (!name || !email) {
-    note.textContent = 'Please add your name and email so I can write back.';
-    note.style.color = '#8b3a3a';
-    (name ? document.getElementById('contactEmail') : document.getElementById('contactName')).focus();
+    setNote('Please add your name and email so I can write back.', true);
+    (name ? emailEl : nameEl).focus();
     return;
   }
-  const type = v('contactType');
+  if (!emailEl.checkValidity()) {
+    setNote('That email address looks incomplete. Please check it.', true);
+    emailEl.focus();
+    return;
+  }
+  const type = document.getElementById('contactType').value;
   const subject = `Shoot inquiry${type ? ': ' + type : ''} (${name})`;
-  const body = [
-    `Name: ${name}`,
-    `Email: ${email}`,
-    `Type of shoot: ${type || 'Not given'}`,
-    `Rough date: ${v('contactDate') || 'Not given'}`,
-    ``,
-    v('contactMessage') || '(no message)',
-  ].join('\n');
-  window.location.href = `mailto:josephlgraham@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  note.style.color = '';
-  note.textContent = 'Your email app should open now. If it doesn\'t, write to josephlgraham@gmail.com.';
+  document.getElementById('formSubject').value = subject;
+  const data = Object.fromEntries(new FormData(form));
+  if (data._honey) return;
+
+  const button = document.getElementById('contactSend');
+  button.disabled = true;
+  setNote('Sending...');
+  const giveUp = new AbortController();
+  const timer = setTimeout(() => giveUp.abort(), 20000);
+  try {
+    const res = await fetch(FORM_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data),
+      signal: giveUp.signal,
+    });
+    const reply = await res.json();
+    if (!res.ok || String(reply.success) !== 'true') throw new Error(reply.message || res.status);
+    const done = document.createElement('div');
+    done.className = 'form-done';
+    done.innerHTML = '<h2 tabindex="-1">Sent. Thank you.</h2><p>Your message is on its way to me. I reply in a couple of days.</p>';
+    form.replaceWith(done);
+    done.querySelector('h2').focus();
+  } catch (err) {
+    button.disabled = false;
+    const body = [`Name: ${name}`, `Email: ${email}`, `Type of shoot: ${type || 'Not given'}`,
+      `Rough date: ${data.rough_date || 'Not given'}`, '', data.message || '(no message)'].join('\n');
+    const link = document.createElement('a');
+    link.href = `mailto:josephlgraham@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    link.textContent = 'Send it from your email app instead';
+    setNote("That didn't go through. ", true).append(link, '.');
+  } finally {
+    clearTimeout(timer);
+  }
 }
 </script>
 

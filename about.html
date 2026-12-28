@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About Joe Graham | Photographer | Birmingham, Alabama</title>
-<meta name="description" content="Joe Graham (Joseph Lee Graham) is a fine art and commercial photographer based in the Birmingham, Alabama metro. Available for portraits, brand work, events, and creative projects throughout central Alabama.">
+<meta name="description" content="About Joe Graham, a photographer in Birmingham, Alabama: a history major who found the darkroom, with family in Jefferson County since 1825.">
 <meta name="author" content="Joseph Lee Graham (Joe Graham)">
 <meta name="geo.region" content="US-AL">
 <meta name="geo.placename" content="Birmingham, Alabama">
@@ -295,6 +295,7 @@
     <nav class="top-bar-nav" aria-label="Primary navigation">
       <a href="/portfolio.html">Portfolio</a>
       <a href="/journal.html">Journal</a>
+      <a href="/pedigree/">Family<span class="nav-x"> archive</span></a>
       <a href="/about.html" class="active" aria-current="page">About</a>
       <a href="/contact.html">Contact</a>
     </nav>
@@ -307,9 +308,9 @@
     <!-- ============ LEFT: THE CARD ============ -->
     <aside>
       <div class="module profile-card">
-        <!-- Click the portrait to cycle through the nine in profile_pic/ -->
+        <!-- Click the portrait to cycle through the photos in profile_pic/ -->
         <button type="button" class="portrait" id="portrait" aria-label="Show another portrait of Joe">
-          <img id="portraitImg" src="profile_pic/joe1.jpg" width="600" height="600" alt="Joe Graham">
+          <img id="portraitImg" src="profile_pic/joe5.jpg" width="600" height="600" alt="Joe Graham">
           <span class="portrait-hint" aria-hidden="true">Next portrait &raquo;</span>
         </button>
         <div class="module-body">
@@ -360,13 +361,6 @@
             <p>My career has kept me on the road for the last ten years, and much of the portfolio comes from those trips.</p>
           </div>
           <div class="blurb">
-            <h2>Where I come from</h2>
-            <p>The more I learn about my family, the more I understand myself.</p>
-            <p>On my dad's side I'm a Graham. The first Graham deed in Jefferson County is from 1825, and the family settled at Mount Olive, north of Birmingham. They farmed, worked around the coal mines, and served. Thomas James, my fourth-great-grandfather, fought in the War of 1812. In the Civil War the family stood with the Union in the middle of Confederate Alabama. Thomas Graham and his brother John were conscripted into the Confederate army, and neither came home. Thomas James, by then an old soldier, said Confederate cavalry "threatened to hang me and burn me out on account of my Union principles," until a neighbor talked them out of it, and his daughter Nancy, Thomas Graham's widow, swore she was "in favor of the union from the commencement of the war to the end of the war." My grandfather Lee Graham was a tail gunner on a B-24, and later a B-17 Flying Fortress, and he was awarded the Distinguished Flying Cross and the Air Medal with three Oak Leaf Clusters. I still have them. He never received the Good Conduct Medal or the World War II Victory Medal he had earned.</p>
-            <p>On my mom's side I'm a Country, and before that a Contino. My great-grandfather immigrated from Favara, Sicily, at sixteen in 1912. He arrived at Ellis Island, almost certainly as Calogero Contino, and by the time he registered for the draft in 1918 he had Americanized his name to Charlie Country, and he kept it for life. In 1922 he petitioned to become an American citizen, and he served as mayor of Cardiff from 1934 into the 1960s. My grandfather Joe Country trained with the 13th Armored Division, then served in Europe with the 83rd "Thunderbolt" Division from D-Day through the liberation of Europe. He came home with the Combat Infantryman Badge and five campaign stars on his European ribbon. Under a 1947 Army rule, every World War II soldier awarded that badge was entitled to the Bronze Star Medal, but he never applied for it. Both of my grandfathers came home from Europe, put their medals in a drawer, and got on with their lives. Back home, Joe served on the council for a number of years and eventually became a long-serving mayor, like his father.</p>
-            <p>Most of this I learned from records, not stories: deeds, sworn testimony, draft cards, morning reports, and a ribbon bar kept in a drawer. Records outlast memory, and they correct it. That is why every line in my <a href="/pedigree/">family archive</a> names the record behind it and says how sure it is.</p>
-          </div>
-          <div class="blurb">
             <h2>Who I work with</h2>
             <p>I work best with people who care about honest, deliberate pictures.</p>
             <dl>
@@ -378,6 +372,13 @@
               <dd>Writers, publishers, and preservationists who need a curious eye for the mood and detail of a place or a story.</dd>
             </dl>
             <p>If your project needs patience and respect for the subject, <a href="/contact.html">get in touch</a>.</p>
+          </div>
+          <div class="blurb">
+            <h2>Where I come from</h2>
+            <p>The more I learn about my family, the more I understand myself.</p>
+            <p>On my dad's side I'm a Graham. The first Graham deed in Jefferson County is from 1825, and the family settled at Mount Olive, north of Birmingham. In the Civil War they stood with the Union in the middle of Confederate Alabama. <a href="/pedigree/thomas-graham.html">Thomas Graham</a> and his brother <a href="/pedigree/john-graham.html">John</a> were conscripted into the Confederate army, and neither came home. My grandfather <a href="/pedigree/lee-graham.html">Lee Graham</a> was a gunner on a B-24, and later a B-17 Flying Fortress, and he was awarded the Distinguished Flying Cross.</p>
+            <p>On my mom's side I'm a Country, and before that a Contino. My great-grandfather came from Favara, Sicily, at sixteen in 1912, and Americanized his name to <a href="/pedigree/charlie-country.html">Charlie Country</a>. He was mayor of Cardiff from 1934 into the 1960s. My grandfather <a href="/pedigree/joseph-jobo-country.html">Joe Country</a> joined the 83rd "Thunderbolt" Division in England on June 6, 1944, the day of the Normandy landings. The division landed at Omaha Beach beginning June 18, and he served with it in Europe through the end of the war. He later became mayor of Cardiff too.</p>
+            <p>Both of my grandfathers came home from Europe, put their medals in a drawer, and got on with their lives. I learned most of this from records, not stories. Every line in my <a href="/pedigree/">family archive</a> names the record behind it and says how sure it is.</p>
           </div>
         </div>
       </section>
@@ -458,11 +459,12 @@ const tripLinks = {
 const photoHref = p => tripLinks[p.slug] ? tripLinks[p.slug][0] : '/portfolio.html#' + p.slug;
 
 // ---------- Portrait: click for the next one ----------
-const PORTRAITS = 9;
+// Order to show them in. joe5 (in the woods) comes first; joe4 (the toy figure) is left out.
+const PORTRAITS = [5, 8, 7, 9, 2, 3, 6, 1];
 let portraitIndex = 0;
 document.getElementById('portrait').addEventListener('click', () => {
-  portraitIndex = (portraitIndex + 1) % PORTRAITS;
-  document.getElementById('portraitImg').src = 'profile_pic/joe' + (portraitIndex + 1) + '.jpg';
+  portraitIndex = (portraitIndex + 1) % PORTRAITS.length;
+  document.getElementById('portraitImg').src = 'profile_pic/joe' + PORTRAITS[portraitIndex] + '.jpg';
 });
 
 // ---------- Top 8: a fresh eight on every visit ----------
