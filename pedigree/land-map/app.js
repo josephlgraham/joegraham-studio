@@ -280,7 +280,7 @@ function init() {
   var ElevCtl = L.Control.extend({ options: { position: 'bottomleft' }, onAdd: function () { var d = L.DomUtil.create('div', 'lm-elev'); d.id = 'elev'; d.setAttribute('aria-live', 'off'); d.textContent = 'Point at the map for elevation'; return d; } });
   new ElevCtl().addTo(map);
   map.on('mousemove', function (e) { var z = elevFt(e.latlng); $('#elev').textContent = z == null ? 'Outside the lidar' : 'Elevation about ' + Math.round(z / 5) * 5 + ' ft'; });
-  var NoteCtl = L.Control.extend({ options: { position: 'bottomright' }, onAdd: function () { var d = L.DomUtil.create('div', 'lm-note-ctl'); d.innerHTML = 'Section lines are today\'s grid, not the 1821 lines. Anything we placed is marked <strong>Approximate</strong>.'; L.DomEvent.disableClickPropagation(d); return d; } });
+  var NoteCtl = L.Control.extend({ options: { position: 'bottomright' }, onAdd: function () { var d = L.DomUtil.create('div', 'lm-note-ctl'); d.innerHTML = 'Section lines are today\'s grid, not the 1821 lines. Anything I placed is marked <strong>Approximate</strong>.'; L.DomEvent.disableClickPropagation(d); return d; } });
   new NoteCtl().addTo(map);
 
   /* views */
