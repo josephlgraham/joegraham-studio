@@ -30,14 +30,486 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "Joe Graham Photography Portfolio",
-  "description": "Photography portfolio featuring nature, landscape, portrait, and commercial work by Joe Graham, fine art photographer based in Birmingham, Alabama.",
-  "url": "https://joegraham.studio/portfolio.html",
-  "author": {
-    "@type": "Photographer",
-    "@id": "https://joegraham.studio/#photographer"
-  }
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://joegraham.studio/portfolio.html#webpage",
+      "name": "Joe Graham Photography Portfolio",
+      "description": "Photographs by Joe Graham of Birmingham, Alabama: landscapes, nature, and places from Alabama, California, Hawaii, and beyond.",
+      "url": "https://joegraham.studio/portfolio.html",
+      "isPartOf": {
+        "@id": "https://joegraham.studio/#website"
+      },
+      "author": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "hasPart": [
+        {
+          "@id": "https://joegraham.studio/portfolio.html#tunnel-view"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#tracks-sunset"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#goat-rock-beach"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#blue-heron"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#p51-mustang"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#cahaba-river"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#duncans-landing"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#plumeria"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#santa-monica-pier"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#yosemite"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#joshua-tree"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#hilo-farmers-market"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#milkweed"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#coachella-valley"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#eclipse-embarcadero"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#petrified-forest"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#droplets"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#drink-shot"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#joshua-tree-rock"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#pole-beans"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#hawaii-resort"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#junkyard"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#eggshell"
+        },
+        {
+          "@id": "https://joegraham.studio/portfolio.html#little-bambino"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://joegraham.studio/#photographer",
+      "name": "Joe Graham",
+      "jobTitle": "Photographer",
+      "url": "https://joegraham.studio/"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#tunnel-view",
+      "name": "Cathedral of the High Sierra",
+      "description": "Tunnel View panorama of Yosemite Valley with El Capitan, Half Dome, and Bridalveil Fall, Yosemite National Park, California",
+      "contentUrl": "https://joegraham.studio/photos/web/tunnel_view.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/tunnel_view.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Yosemite National Park, California"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#tracks-sunset",
+      "name": "The Iron Vein",
+      "description": "Freight train on railroad tracks at golden hour through dense Central Alabama forest",
+      "contentUrl": "https://joegraham.studio/photos/web/tracks_sunset.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/tracks_sunset.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Central Alabama"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#goat-rock-beach",
+      "name": "Where the River Meets the Sea",
+      "description": "Sea stacks and crescent shoreline at Goat Rock Beach where the Russian River meets the Pacific, California",
+      "contentUrl": "https://joegraham.studio/photos/web/goat_rock_beach.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/goat_rock_beach.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Sonoma Coast, California"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#blue-heron",
+      "name": "The Silent Watcher",
+      "description": "Great blue heron perched on fallen pine over emerald waters of Lake Purdy, Central Alabama",
+      "contentUrl": "https://joegraham.studio/photos/web/blue_heron.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/blue_heron.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Lake Purdy, Alabama"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#p51-mustang",
+      "name": "The Warbird's Shadow",
+      "description": "P-51D Mustang Man O War on display at Palm Springs Air Museum with San Jacinto Mountains in background, California",
+      "contentUrl": "https://joegraham.studio/photos/web/p51_mustang.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/p51_mustang.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Palm Springs, California"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#cahaba-river",
+      "name": "The Ancient Path",
+      "description": "Cahaba River winding through dense forest canopy at Cahaba River National Wildlife Refuge, Alabama",
+      "contentUrl": "https://joegraham.studio/photos/web/cahaba_river.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/cahaba_river.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Cahaba River NWR, Alabama"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#duncans-landing",
+      "name": "Edge of the Sonoma Coast",
+      "description": "Rugged coastal cliffs and turquoise Pacific swells at Duncans Landing, Sonoma Coast State Park, California",
+      "contentUrl": "https://joegraham.studio/photos/web/duncans_landing.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/duncans_landing.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Duncan's Landing, California"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#plumeria",
+      "name": "Rain-Kissed Plumeria",
+      "description": "Pink and yellow plumeria frangipani blossoms with water droplets after tropical rain, Kauai, Hawaii",
+      "contentUrl": "https://joegraham.studio/photos/web/plumeria.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/plumeria.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Poʻipū, Kauaʻi"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#santa-monica-pier",
+      "name": "Americana at the Edge",
+      "description": "Santa Monica Pier archway sign with vintage convertible at the western terminus of Route 66, California",
+      "contentUrl": "https://joegraham.studio/photos/web/santa_monica_pier.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/santa_monica_pier.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Santa Monica, California"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#yosemite",
+      "name": "Mirror of the Merced",
+      "description": "Perfect reflection of Yosemite Valley granite cliffs in still Merced River water with autumn foliage, California",
+      "contentUrl": "https://joegraham.studio/photos/web/yosemite.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/yosemite.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Yosemite National Park, California"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#joshua-tree",
+      "name": "Mojave Anchor",
+      "description": "Lone Joshua tree silhouetted against Mojave sky with desert raven perched on top, Joshua Tree National Park, California",
+      "contentUrl": "https://joegraham.studio/photos/web/joshua_tree.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/joshua_tree.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Joshua Tree National Park, California"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#hilo-farmers-market",
+      "name": "The Bounty of Hilo",
+      "description": "Fresh sweet guava with salmon-pink flesh for sale at Hilo Farmers Market, Big Island, Hawaii",
+      "contentUrl": "https://joegraham.studio/photos/web/hilo_farmers_market.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/hilo_farmers_market.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Hilo, Hawaiʻi Island"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#milkweed",
+      "name": "Lifeline of the Cahaba",
+      "description": "White milkweed star-shaped florets in bloom at Cahaba River National Wildlife Refuge, Alabama",
+      "contentUrl": "https://joegraham.studio/photos/web/milkweed.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/milkweed.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Cahaba River NWR, Alabama"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#coachella-valley",
+      "name": "Desert Grid",
+      "description": "Coachella Valley city lights at twilight viewed from Mount San Jacinto summit, California",
+      "contentUrl": "https://joegraham.studio/photos/web/coachella_valley.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/coachella_valley.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Coachella Valley from Mount San Jacinto, California"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#eclipse-embarcadero",
+      "name": "Geometric Core",
+      "description": "Eclipse sculpture by Charles Perry inside the Hyatt Regency Embarcadero atrium, San Francisco, California",
+      "contentUrl": "https://joegraham.studio/photos/web/eclipse_embarcadero.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/eclipse_embarcadero.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "San Francisco, California"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#petrified-forest",
+      "name": "The Queen",
+      "description": "Moss-covered petrified Coastal Redwood log 3.4 million years old at Petrified Forest, Calistoga, California",
+      "contentUrl": "https://joegraham.studio/photos/web/petrified_forest.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/petrified_forest.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Calistoga, California"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#droplets",
+      "name": "Petrichor",
+      "description": "Macro photograph of spherical water droplets clinging to thistle spines after morning rain, in an Alabama garden",
+      "contentUrl": "https://joegraham.studio/photos/web/droplets.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/droplets.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "My garden · Alabama"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#drink-shot",
+      "name": "The Craft of the Cocktail",
+      "description": "Artisanal cocktail in classic coupe glass with hand-carved ice at Stage restaurant, Georgia",
+      "contentUrl": "https://joegraham.studio/photos/web/drink_shot.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/drink_shot.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Stage, Peachtree Corners, Georgia"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#joshua-tree-rock",
+      "name": "Quartz Monzogranite Monolith",
+      "description": "Massive quartz monzogranite boulder formation with desert varnish at Joshua Tree National Park, California",
+      "contentUrl": "https://joegraham.studio/photos/web/joshua_tree_rock.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/joshua_tree_rock.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Joshua Tree National Park, California"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#pole-beans",
+      "name": "The Heirloom Vine",
+      "description": "Rattlesnake pole bean pods with purple streaking on bamboo stake in Southern garden, Alabama",
+      "contentUrl": "https://joegraham.studio/photos/web/pole_beans.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/pole_beans.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "My garden · Alabama"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#hawaii-resort",
+      "name": "Twilight on the Kohala Coast",
+      "description": "Blue hour tropical landscape with volcanic rock pools and palm trees at Fairmont Orchid, Big Island, Hawaii",
+      "contentUrl": "https://joegraham.studio/photos/web/hawaii_resort.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/hawaii_resort.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Kohala Coast, Hawaiʻi Island"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#junkyard",
+      "name": "The Mosaic of Reclamation",
+      "description": "Bicycle wheel, aluminum pan, and tangled scrap metal at a material recovery facility, Birmingham, Alabama",
+      "contentUrl": "https://joegraham.studio/photos/web/junkyard.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/junkyard.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "North Birmingham, Alabama"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#eggshell",
+      "name": "After the Hatch",
+      "description": "Fractured eggshell on fresh mulch providing calcium to garden soil, in an Alabama garden",
+      "contentUrl": "https://joegraham.studio/photos/web/eggshell.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/eggshell.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "My garden · Alabama"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://joegraham.studio/portfolio.html#little-bambino",
+      "name": "Little Bambino",
+      "description": "Little Bambino icebox watermelon ripening among tall grass and vines in a Southern garden, Alabama",
+      "contentUrl": "https://joegraham.studio/photos/web/little_bambino.jpg",
+      "thumbnailUrl": "https://joegraham.studio/photos/thumbs/little_bambino.jpg",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "My garden · Alabama"
+      },
+      "creator": {
+        "@id": "https://joegraham.studio/#photographer"
+      },
+      "creditText": "Joe Graham"
+    }
+  ]
 }
 </script>
 

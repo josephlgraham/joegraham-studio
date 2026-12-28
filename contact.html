@@ -37,9 +37,10 @@
   "description": "Contact page for Joe Graham, fine art and commercial photographer based in Birmingham, Alabama.",
   "url": "https://joegraham.studio/contact.html",
   "mainEntity": {
-    "@type": "Photographer",
+    "@type": "Person",
     "@id": "https://joegraham.studio/#photographer",
     "name": "Joe Graham",
+    "jobTitle": "Photographer",
     "email": "josephlgraham@gmail.com",
     "url": "https://joegraham.studio",
     "address": {
@@ -48,24 +49,11 @@
       "addressRegion": "AL",
       "addressCountry": "US"
     },
-    "areaServed": [
-      { "@type": "City", "name": "Birmingham", "addressRegion": "AL" },
-      { "@type": "City", "name": "Tuscaloosa", "addressRegion": "AL" },
-      { "@type": "City", "name": "Huntsville", "addressRegion": "AL" },
-      { "@type": "City", "name": "Montgomery", "addressRegion": "AL" },
-      { "@type": "City", "name": "Gadsden", "addressRegion": "AL" },
-      { "@type": "City", "name": "Anniston", "addressRegion": "AL" },
-      { "@type": "City", "name": "Decatur", "addressRegion": "AL" },
-      { "@type": "City", "name": "Hoover", "addressRegion": "AL" },
-      { "@type": "City", "name": "Gardendale", "addressRegion": "AL" },
-      { "@type": "AdministrativeArea", "name": "Jefferson County", "addressRegion": "AL" },
-      { "@type": "AdministrativeArea", "name": "Shelby County", "addressRegion": "AL" }
-    ],
     "makesOffer": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Fine Art Photography" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Portrait Photography", "areaServed": "Birmingham, Alabama metro" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Commercial & Brand Photography", "areaServed": "Central Alabama" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Event Photography", "areaServed": "Central Alabama" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Fine Art Photography" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Album Art & Creative Projects" } }
     ]
   }
