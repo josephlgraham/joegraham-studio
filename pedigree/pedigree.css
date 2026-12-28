@@ -176,6 +176,7 @@ svg [data-tip]:hover,svg a:hover{filter:drop-shadow(0 0 2.4px rgba(194,138,0,.7)
 details.fold table{width:100%;border-collapse:collapse;font-size:16px}
 details.fold table td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
 details.fold table td.num{white-space:nowrap}
+@media (max-width:700px){details.fold table td.num{white-space:normal}} /* long date ranges wrap on phones, so the page does not scroll sideways */
 
 /* ---------- documents ---------- */
 .docgroup{margin:0}
