@@ -8,9 +8,14 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <meta name="description" content="Trip journals from Joe Graham: photos, maps, and background on the places behind the pictures.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<meta property="og:title" content="Journal | Joe Graham Photography">
+<meta property="og:description" content="Trip journals: photos, maps, and the history of each place.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joegraham.studio/journal.html">
+<meta property="og:site_name" content="Joe Graham Photography">
+<meta property="og:image" content="https://joegraham.studio/journal/img/kauai.jpg">
+<meta property="og:image:alt" content="Hanalei Valley on Kauaʻi, by Joe Graham">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
   --bg-page:#C4D1DF;--bg-module:#fff;--bg-module-header:#336699;--bg-nav:#003471;--bg-nav-hover:#0050a0;
@@ -45,23 +50,20 @@ a.trip:hover,a.trip:focus-visible{text-decoration:none}
 .t-photo{position:relative;background:#1d1d1d}
 .t-photo::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),inset 0 0 18px rgba(0,0,0,.18);pointer-events:none}
 .t-shot{aspect-ratio:3/2;object-fit:cover;width:100%}
-.t-map{aspect-ratio:3/2;width:100%;object-fit:cover;filter:saturate(.85)}
-.soon .t-photo{background:#d9e7f1}
 .t-body{padding:8px 3px 14px;min-height:92px}
-.t-name{font-family:"Caveat",var(--trebuchet);font-size:clamp(25px,1.6vw + 14px,31px);font-weight:600;color:#1f2f45;line-height:1}
+.t-name{font-size:21px;font-weight:600;color:#1f2f45;line-height:1.2}
 a.trip:hover .t-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.t-where{font-size:11px;color:#6b6b6b;margin:3px 0 6px}
-.t-blurb{font-size:12px;color:#3a3a3a}
-.t-note{font-family:"Caveat",var(--trebuchet);font-size:22px;color:#c44f00;line-height:1;margin-top:4px;transform:rotate(-2deg);transform-origin:left}
+.t-where{font-size:13px;color:#6b6b6b;margin:3px 0 6px}
+.t-blurb{font-size:14px;color:#3a3a3a}
 .t-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
-.tag{font-size:10px;padding:2px 6px;border:1px solid #ddd8cc;background:#fff;color:#666}
-.tag.live{border-color:var(--accent-online);color:#080;font-weight:bold}
+.tag{font-size:12px;padding:2px 6px;border:1px solid #ddd8cc;background:#fff;color:#666}
 .tag.zoom{border-color:var(--accent-orange);color:#c44f00;font-weight:bold}
+.next-trips{margin:0;padding:0 22px 22px;max-width:none;font-size:15px;color:var(--q-muted)}
 footer{text-align:center;font-size:10px;color:var(--text-light);padding:14px 0;border-top:1px solid var(--border-module)}
 /* small tiles: trim the text so they stay tidy */
 .trips.sz-220 .t-blurb{display:none}
 .trips.sz-220 .t-body{padding:6px 2px 10px;min-height:0}
-.trips.sz-220 .t-name{font-size:23px}
+.trips.sz-220 .t-name{font-size:17px}
 .trips.sz-220 .t-where{margin-bottom:0}
 .trips.sz-220 .t-tags{margin-top:6px}
 @media (max-width:560px){
@@ -79,6 +81,7 @@ footer{text-align:center;font-size:10px;color:var(--text-light);padding:14px 0;b
     <nav class="top-bar-nav" aria-label="Primary navigation">
       <a href="/portfolio.html">Portfolio</a>
       <a href="/journal.html" class="active" aria-current="page">Journal</a>
+      <a href="/pedigree/">Family<span class="nav-x"> archive</span></a>
       <a href="/about.html">About</a>
       <a href="/contact.html">Contact</a>
     </nav>
@@ -108,7 +111,7 @@ footer{text-align:center;font-size:10px;color:var(--text-light);padding:14px 0;b
           <div class="t-name">Yosemite</div>
           <div class="t-where">Yosemite National Park, California</div>
           <div class="t-blurb">Arch Rock to the valley campgrounds, with climbers on El Capitan, giant sugar pine cones, and Ansel Adams.</div>
-          <div class="t-tags"><span class="tag live">Live</span><span class="tag">7 stops</span><span class="tag zoom">🔍 Find the climbers</span></div>
+          <div class="t-tags"><span class="tag">7 stops</span><span class="tag zoom">🔍 Find the climbers</span></div>
         </div>
       </a>
 
@@ -118,7 +121,7 @@ footer{text-align:center;font-size:10px;color:var(--text-light);padding:14px 0;b
           <div class="t-name">Kauaʻi</div>
           <div class="t-where">Kauaʻi, Hawaii</div>
           <div class="t-blurb">Hanalei taro, Waimea Canyon, the sea-glass sand at Glass Beach, and a crawl into a cave holding 10,000 years of fossils.</div>
-          <div class="t-tags"><span class="tag live">Live</span><span class="tag">11 stops</span><span class="tag zoom">↔️ Wet side, dry side</span></div>
+          <div class="t-tags"><span class="tag">11 stops</span><span class="tag zoom">↔️ Wet side, dry side</span></div>
         </div>
       </a>
 
@@ -128,7 +131,7 @@ footer{text-align:center;font-size:10px;color:var(--text-light);padding:14px 0;b
           <div class="t-name">The Big Island</div>
           <div class="t-where">Hawaiʻi Island, Hawaii</div>
           <div class="t-blurb">Three visits: the Kīlauea lava lake four months before it vanished, Waipiʻo Valley, waterfalls, the Hilo market, whales, and a first earthquake.</div>
-          <div class="t-tags"><span class="tag live">Live</span><span class="tag">9 stops</span><span class="tag zoom">🔍 Kīlauea then and now</span></div>
+          <div class="t-tags"><span class="tag">9 stops</span><span class="tag zoom">🔍 Kīlauea then and now</span></div>
         </div>
       </a>
 
@@ -138,7 +141,7 @@ footer{text-align:center;font-size:10px;color:var(--text-light);padding:14px 0;b
           <div class="t-name">The North Coast</div>
           <div class="t-where">Marin to Mendocino, California</div>
           <div class="t-blurb">Muir Woods, the Petrified Forest, Goat Rock, and Glass Beach at Fort Bragg, and who each place was saved from.</div>
-          <div class="t-tags"><span class="tag live">Live</span><span class="tag">7 stops</span><span class="tag zoom">↔️ Two glass beaches</span></div>
+          <div class="t-tags"><span class="tag">7 stops</span><span class="tag zoom">↔️ Two glass beaches</span></div>
         </div>
       </a>
 
@@ -148,57 +151,12 @@ footer{text-align:center;font-size:10px;color:var(--text-light);padding:14px 0;b
           <div class="t-name">Boston</div>
           <div class="t-where">Boston, Massachusetts</div>
           <div class="t-blurb">The Tea Party and the smugglers behind it, the Liberty Tree, a city built on its own harbor, and the empty frames at the Gardner.</div>
-          <div class="t-tags"><span class="tag live">Live</span><span class="tag">9 stops</span><span class="tag zoom">🗺️ The 1795 shoreline</span></div>
+          <div class="t-tags"><span class="tag">9 stops</span><span class="tag zoom">🗺️ The 1795 shoreline</span></div>
         </div>
       </a>
 
-      <div class="trip soon" aria-label="Palm Springs, coming soon">
-        <div class="t-photo"><img class="t-map" src="/journal/img/soon-palm-springs.svg" width="600" height="400" loading="lazy" alt="Map: California with a pin on Palm Springs."></div>
-        <div class="t-body">
-          <div class="t-name">Palm Springs</div>
-          <div class="t-where">Coachella Valley and Joshua Tree, California</div>
-          <div class="t-note">coming soon</div>
-        </div>
-      </div>
-
-      <div class="trip soon" aria-label="San Francisco, coming soon">
-        <div class="t-photo"><img class="t-map" src="/journal/img/soon-san-francisco.svg" width="600" height="400" loading="lazy" alt="Map: California with a pin on San Francisco."></div>
-        <div class="t-body">
-          <div class="t-name">San Francisco</div>
-          <div class="t-where">San Francisco, California</div>
-          <div class="t-note">coming soon</div>
-        </div>
-      </div>
-
-      <div class="trip soon" aria-label="Los Angeles, coming soon">
-        <div class="t-photo"><img class="t-map" src="/journal/img/soon-los-angeles.svg" width="600" height="400" loading="lazy" alt="Map: California with a pin on Los Angeles."></div>
-        <div class="t-body">
-          <div class="t-name">Los Angeles</div>
-          <div class="t-where">Los Angeles, California</div>
-          <div class="t-note">coming soon</div>
-        </div>
-      </div>
-
-      <div class="trip soon" aria-label="Alabama, coming soon">
-        <div class="t-photo"><img class="t-map" src="/journal/img/soon-alabama.svg" width="600" height="400" loading="lazy" alt="Map: Alabama with a pin on Birmingham."></div>
-        <div class="t-body">
-          <div class="t-name">Alabama</div>
-          <div class="t-where">Statewide, Alabama</div>
-          <div class="t-note">coming soon</div>
-        </div>
-      </div>
-
-
-      <div class="trip soon" aria-label="Yellowstone, coming soon">
-        <div class="t-photo"><img class="t-map" src="/journal/img/soon-yellowstone.svg" width="600" height="400" loading="lazy" alt="Map: Wyoming, Montana, and Idaho with Yellowstone shaded and a pin on Old Faithful."></div>
-        <div class="t-body">
-          <div class="t-name">Yellowstone</div>
-          <div class="t-where">Yellowstone National Park, Wyoming</div>
-          <div class="t-note">coming soon</div>
-        </div>
-      </div>
-
     </div>
+    <p class="next-trips">Next up: Palm Springs, San Francisco, Los Angeles, Alabama, and Yellowstone.</p>
   </section>
 
   <section class="module" aria-labelledby="h-otc">

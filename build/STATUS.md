@@ -26,7 +26,8 @@ swap its journal tile, add it to the sitemap, merge, push.
 | Yellowstone | not started | First national park, made "empty" by removal |
 
 The trip picker is `journal.html` (tile grid with Small/Medium/Large).
-Add a tile for each finished trip; placeholders exist for unfinished ones.
+Add a tile for each finished trip, and take its name out of the "Next up" line
+under the grid (the "coming soon" tiles were removed December 27, 2026).
 
 ## Open questions for Joe
 
